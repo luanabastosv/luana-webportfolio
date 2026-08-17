@@ -1,124 +1,119 @@
-
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useRef } from "react";
 import projectsData from "../data/website-content.json";
+import { Code2, Film, ShoppingBag, Compass, ChevronLeft, ChevronRight } from "lucide-react";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+const ICONS = [Code2, Film, ShoppingBag, Compass];
 
 function PageProjects() {
   const navigate = useNavigate();
   const { projects } = projectsData;
+  const carouselRef = useRef(null);
 
-  const pageRef = useRef(null);
+  // pinned = clicked and stays open; hovered = temporary on mouse over
+  const [pinned,  setPinned]  = useState(null);
+  const [hovered, setHovered] = useState(null);
 
+  const active = hovered ?? pinned;
+
+  // Close pinned when clicking outside the carousel
   useEffect(() => {
-    const reduceMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduceMotion) return;
-
-    const ctx = gsap.context(() => {
-      // anima cada "section" de projeto quando entra na tela
-      gsap.utils.toArray(".projects").forEach((section) => {
-        const title = section.querySelector("h2");
-        const card = section.querySelector(".project-card");
-        const img = section.querySelector(".project-card img");
-
-        // bloco inteiro
-        gsap.fromTo(
-          section,
-          { autoAlpha: 0, y: 40 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 80%",
-            },
-          }
-        );
-
-        // título + card (um pouquinho depois)
-        gsap.fromTo(
-          [title, card],
-          { autoAlpha: 0, y: 18 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            stagger: 0.12,
-            scrollTrigger: {
-              trigger: section,
-              start: "top 80%",
-            },
-          }
-        );
-
-        // imagem sutil
-        if (img) {
-          gsap.fromTo(
-            img,
-            { scale: 0.98, autoAlpha: 0 },
-            {
-              scale: 1,
-              autoAlpha: 1,
-              duration: 0.9,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: section,
-                start: "top 80%",
-              },
-            }
-          );
-        }
-      });
-    }, pageRef);
-
-    return () => ctx.revert();
+    function onOutside(e) {
+      if (carouselRef.current && !carouselRef.current.contains(e.target)) {
+        setPinned(null);
+      }
+    }
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
   }, []);
 
+  const goPrev = () => {
+    if (pinned === null) return;
+    setPinned((p) => (p - 1 + projects.length) % projects.length);
+  };
+  const goNext = () => {
+    if (pinned === null) return;
+    setPinned((p) => (p + 1) % projects.length);
+  };
+
   return (
-    <main ref={pageRef}>
-      <section className="all-projects">
-        {projects.map((project, i) => (
-          <div
-            key={i}
-            className={`projects ${i % 2 === 1 ? "projects-inverse" : ""}`}
-          >
-            <h2>{project.title}</h2>
+    <main>
+      <section className="page-projects">
 
-            <div className="project-card">
-              <img src={project.image} alt={project.title} />
+        <div className="projects-header">
+          <span className="projects-label">Selected work</span>
+          <h2>Projects</h2>
+        </div>
 
-              <p>
-                &#123; {project.title}{" "}
-                <span>Tech Used: {project.tech} &#125;</span>
-              </p>
+        <div className="projects-carousel-wrapper" ref={carouselRef}>
+        <div className="projects-carousel">
+          {projects.map((project, i) => {
+            const Icon     = ICONS[i] ?? Code2;
+            const num      = String(i + 1).padStart(2, "0") + ".";
+            const isActive = active === i;
 
-              <button onClick={() => navigate(`/projects/${i}`)}>
-                <svg
-                  viewBox="0 0 44 44"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="check-icon"
-                >
-                  <path
-                    d="M41 22C41 11.5066 32.4934 3 22 3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41V44C9.84974 44 -1.4489e-07 34.1503 0 22C1.4489e-07 9.84974 9.84974 -1.4489e-07 22 0C34.1503 1.4489e-07 44 9.84974 44 22C44 34.1503 34.1503 44 22 44V41C32.4934 41 41 32.4934 41 22ZM15.4375 13.8369C15.6082 13.0264 16.4033 12.5071 17.2139 12.6777L30.4238 15.46C31.2345 15.6307 31.7537 16.4267 31.583 17.2373L28.8008 30.4473C28.6301 31.2579 27.8341 31.7772 27.0234 31.6064C26.213 31.4356 25.6945 30.6396 25.8652 29.8291L27.9004 20.1621L15.3857 28.3232L13.7471 25.8105L26.2617 17.6494L16.5957 15.6143C15.7851 15.4435 15.2668 14.6476 15.4375 13.8369Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </button>
-            </div>
+            return (
+              <div
+                key={i}
+                className={`carousel-card ${isActive ? "is-active" : ""}`}
+                onMouseEnter={() => setHovered(i)}
+                onMouseLeave={() => setHovered(null)}
+                onClick={() => setPinned(i)}
+              >
+                {/* Number — always top-left */}
+                <span className="card-number">{num}</span>
+
+                {/* Image — fixed size, only visible when open */}
+                <div className="card-image">
+                  <img src={project.image} alt={project.title} />
+                </div>
+
+                {/* Footer — always anchored to bottom */}
+                <div className="card-footer">
+                  <div className="card-identity">
+                    <div className="card-icon">
+                      <Icon size={20} strokeWidth={1.5} />
+                    </div>
+                    <h3>{project.title}</h3>
+                  </div>
+                  <div className="card-details">
+                    <p dangerouslySetInnerHTML={{ __html: project.overview[0] }} />
+                    <div className="card-tech">
+                      {project.tech.split("+").map((t) => (
+                        <span key={t}>{t.trim()}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <button
+                    className="view-btn"
+                    onClick={(e) => { e.stopPropagation(); navigate(`/projects/${i}`); }}
+                  >
+                    <span>View project</span>
+                    <span className="view-arrow">
+                      <span className="view-line" />→
+                    </span>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+          <div className="carousel-nav">
+            <button className="nav-btn" onClick={goPrev} disabled={pinned === null} aria-label="Previous">
+              <ChevronLeft size={18} strokeWidth={1.5} />
+            </button>
+            <span className="nav-count">
+              {pinned !== null
+                ? `${String(pinned + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`
+                : `— / ${String(projects.length).padStart(2, "0")}`}
+            </span>
+            <button className="nav-btn" onClick={goNext} disabled={pinned === null} aria-label="Next">
+              <ChevronRight size={18} strokeWidth={1.5} />
+            </button>
           </div>
-        ))}
+        </div>
+
       </section>
     </main>
   );

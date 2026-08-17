@@ -22,7 +22,7 @@
   },
   "projects": [
     {
-      "title": "Web Port folio",
+      "title": "Web Portfolio",
       "tech": "React + SAAS + API's",
       "uiux": "Figma + Adobe Illustrator",
       "image": "/assets/images/print-portfolio.png",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "title": "Movie Data Base",
+      "title": "Movie Database",
       "tech": "React + SAAS + API's",
       "uiux": "Adobe XD + Adobe Illustrator",
       "image": "/assets/images/print-muvi.png",
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "title": "Online Store, NL",
+      "title": "Charity Store, NL",
       "tech": "Shopify",
       "uiux": "Adobe Illustrator + Adobe Photoshop",
       "image": "/assets/images/print-nl.png",
@@ -73,11 +73,28 @@
       ]
     },
     {
-      "title": "Way Finder, Tours",
+      "title": "Wayfinder, Tours",
       "tech": "Wordpress",
       "uiux": "Figma + Adobe Illustrator",
       "image": "/assets/images/print-wayfinder.png",
       "link": "https://wayfinderatacama.bcitwebdeveloper.ca/",
+      "overview": [
+        "This project was built using <strong>WordPress</strong> to create a fully customizable tour showcase platform for a travel-focused business.",
+        "All page layouts and user flows were planned in <strong>Figma</strong> and refined in <strong>Adobe Illustrator</strong>, ensuring a cohesive visual identity and clear information hierarchy throughout the site. Custom templates and WordPress blocks were implemented to support dynamic content management.",
+        "The project emphasizes <strong>CMS flexibility, optimized page structure, SEO-friendly configuration, and scalable content organization</strong> tailored for a tourism-driven experience."
+      ],
+      "learned": [
+        "Online Stores",
+        "Store Email Marketing",
+        "CMS Process"
+      ]
+    },
+    {
+      "title": "Studio Chao, Architecture",
+      "tech": "Wordpress + GSAP",
+      "uiux": "Figma + Adobe Illustrator",
+      "image": "/assets/images/print-studio-chao.png",
+      "link": "https://studiochao.com.br",
       "overview": [
         "This project was built using <strong>WordPress</strong> to create a fully customizable tour showcase platform for a travel-focused business.",
         "All page layouts and user flows were planned in <strong>Figma</strong> and refined in <strong>Adobe Illustrator</strong>, ensuring a cohesive visual identity and clear information hierarchy throughout the site. Custom templates and WordPress blocks were implemented to support dynamic content management.",

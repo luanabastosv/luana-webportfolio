@@ -12,6 +12,7 @@ import Footer from "../components/Footer";
 import ScrollToTop from "../components/ScrollToTop";
 import Loader from "../components/Loader";
 import InteractiveBubble from "../components/InteractiveBubble";
+import CustomCursor from "../components/CustomCursor";
 
 
 function AppContent() {
@@ -28,6 +29,7 @@ function AppContent() {
     <>
       {loading && <Loader />}
       <ScrollToTop />
+      <CustomCursor />
       <InteractiveBubble />
 
       <div className="wrapper">

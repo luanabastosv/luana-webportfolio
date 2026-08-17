@@ -4,32 +4,32 @@
   position: relative;
   z-index: 1;
   background-color: transparent;
-  
- 
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px; 
+
+  // Engineering grid — slightly more visible, finer pitch
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
   background-repeat: repeat;
+
+  // Noise texture overlay for depth/grain
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    background-repeat: repeat;
+  }
 
   min-height: 100vh;
   display: flex;
   flex-direction: column;
    .wrapper-content {
     padding: 3rem 2rem;
-
-  @include mq(550px) {
-    padding: 3rem 7rem;
-  }
-  @include mq(1050px) {
-    padding: 3rem 12rem;
-  }
-  @include mq(1350px) {
-    padding: 3rem 18rem;
-  }
-   @include mq(1650px) {
-    padding: 3rem 28rem;
-  }
 
    }
   

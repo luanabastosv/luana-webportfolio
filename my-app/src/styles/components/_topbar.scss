@@ -1,38 +1,49 @@
 .top-bar {
-  
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 999;
   width: 100vw;
-  height: 4.5rem;
-  align-content: center;
-  align-self: center;
+  height: 2.8rem;
+  display: flex;
   align-items: center;
-  margin: 0;
-  
+  justify-content: center;
+  overflow: hidden;
 
-  background-color: var(--medium-color);
-  text-align: center;
+  background: var(--medium-color);
+  border-bottom: none;
+
   p {
     text-transform: lowercase;
-    padding: 0.8rem 2.5rem;
-    color: var(--white);
-    font-size: var(--font-supersmall);
-    font-weight: 100;
-    letter-spacing: 2px;
-    line-height: 15px;
+    padding: 0 2.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--font-little);
+    font-weight: 300;
+    letter-spacing: 2.5px;
+    font-family: var(--mono-font);
+    white-space: nowrap;
+
     strong {
-      font-weight: 700;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    &::after {
+      content: '_';
+      font-weight: 900;
+      margin-left: 2px;
+      color: var(--medium-color);
+      animation: cursor-blink 1s step-end infinite;
     }
 
     @include mq(850px) {
-      font-size: var(--font-small);
-      line-height: 4px;
-      align-self: center;
-      align-content: center;
-      align-items: center;
+      font-size: var(--font-supersmall);
     }
   }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }

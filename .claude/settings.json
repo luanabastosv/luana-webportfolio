@@ -1,0 +1,55 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/luanabastos/Documentos - Luana/FWD/web-portofolio/luana-webportfolio/.claude/hooks/comment-checker.js"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/luanabastos/Documentos - Luana/FWD/web-portofolio/luana-webportfolio/.claude/hooks/context-monitor.js"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/luanabastos/Documentos - Luana/FWD/web-portofolio/luana-webportfolio/.claude/hooks/keyword-detector.js"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/luanabastos/Documentos - Luana/FWD/web-portofolio/luana-webportfolio/.claude/hooks/think-mode.js"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/luanabastos/Documentos - Luana/FWD/web-portofolio/luana-webportfolio/.claude/hooks/todo-continuation.js"
+          }
+        ]
+      }
+    ]
+  }
+}

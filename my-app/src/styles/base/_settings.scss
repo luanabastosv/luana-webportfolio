@@ -1,33 +1,34 @@
 // App Style Settings
 
-// Colors - Tangerine Theme
+// Colors - Editorial Black / White / Purple (default)
 :root {
- --bkg-color: #FFF4EF;
---dark-color: #ED6335;
---medium-color: #FF8210;
---light-color: #FFD2D8;
---white: #ffffff;
+  --bkg-color: #FAFAF8;
+  --dark-color: #0C0C0C;
+  --medium-color: #7B2FBE;
+  --light-color: #E8DCF5;
+  --white: #ffffff;
 
-  // bubbles colors: 
---color-bg1: #ffffff;
---color-bg2: #ffffff;
+  // bubbles colors:
+  --color-bg1: #FAFAF8;
+  --color-bg2: #F0EAF8;
 
---color1: 237, 99, 53;
---color2: 255, 130, 16;
---color3: 255, 210, 216;
---color4: 255, 142, 158;
---color5: 255, 240, 235;
---color6: 255, 180, 120;
---color7: 245, 200, 190;
---color-interactive: 255, 130, 16;
+  --color1: 123, 47, 190;
+  --color2: 12, 12, 12;
+  --color3: 167, 100, 230;
+  --color4: 100, 30, 160;
+  --color5: 250, 250, 248;
+  --color6: 70, 20, 120;
+  --color7: 210, 185, 240;
+  --color-interactive: 123, 47, 190;
 
   --blending: screen;
 
 
 
 
-  --body-font: 'adrianna', sans-serif;
-  --heading-font: 'Limelight', sans-serif;
+  --body-font: 'DM Sans', sans-serif;
+  --heading-font: 'Bebas Neue', sans-serif;
+  --mono-font: 'JetBrains Mono', 'Fira Code', monospace;
   
   --font-little: 10px;
   --font-supersmall: 12px;
