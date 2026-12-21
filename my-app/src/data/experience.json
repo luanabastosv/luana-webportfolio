@@ -1,0 +1,136 @@
+{
+  "items": [
+    {
+      "slug": "resolvvi",
+      "role": "Product Designer",
+      "company": "Resolvvi",
+      "url": "https://resolvvi.com",
+      "summary": "Product design for a legal tech platform that buys and resolves consumer claims and works with judicial credit. I run discovery, frame the problems and turn them into prototypes the team can build on.",
+      "focus": [
+        "Discovery",
+        "Problem framing",
+        "Solution design",
+        "Prototyping"
+      ],
+      "stack": [
+        "Figma"
+      ]
+    },
+    {
+      "slug": "splurge",
+      "role": "Web Dev Lead",
+      "company": "Splurge Media",
+      "url": "",
+      "summary": "Lead web developer at a digital agency, responsible for 15+ client websites, each on its own platform. Implementation, custom code, widgets and integrations all run through me.",
+      "focus": [
+        "15+ clients",
+        "Implementation",
+        "Custom widgets",
+        "Integrations"
+      ],
+      "stack": [
+        "WordPress",
+        "Shopify",
+        "Duda",
+        "Weblium",
+        "Evonue"
+      ]
+    },
+    {
+      "slug": "exitus",
+      "role": "Front-End & UI/UX Designer",
+      "company": "Colégio Christus · Exitus EdTech",
+      "url": "",
+      "summary": "Bridge between product vision and implementation in an educational system used by several schools, making it clearer and easier to use for students and teachers.",
+      "projects": [
+        {
+          "name": "Exitus Educational",
+          "text": "Refactored the Student version (schedule, classes, AI-assisted study space, material library) and redesigned the Teacher version (class publishing, AI-assisted creation). Pixel-perfect in Angular.",
+          "stack": [
+            "Angular",
+            "TypeScript",
+            "Sass"
+          ]
+        },
+        {
+          "name": "Exitus Material",
+          "text": "Built the new layout pipeline for AI-generated school books, connecting the TipTap editor to the rendering, with age-based layouts, multi-volume rendering, spine view and print optimization.",
+          "stack": [
+            "React",
+            "TypeScript",
+            "Tailwind",
+            "TipTap"
+          ]
+        },
+        {
+          "name": "EduSummit",
+          "text": "In a short sprint, built three compact products from scratch for a tech fair: a teacher dashboard with AI lesson creation, a student platform and a family app.",
+          "stack": [
+            "React",
+            "Prototyping"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "freelance",
+      "role": "Web Developer",
+      "company": "Freelance",
+      "url": "",
+      "summary": "Websites for studios, brands and stores, from custom WordPress themes with GSAP animations to React landing pages built on a client's design system.",
+      "focus": [
+        "Custom themes",
+        "Animation",
+        "SEO",
+        "Figma to code"
+      ],
+      "stack": [
+        "WordPress",
+        "Shopify",
+        "React",
+        "Sass",
+        "GSAP"
+      ],
+      "links": [
+        {
+          "label": "Studio Chão",
+          "to": "/projects/4"
+        },
+        {
+          "label": "Charity Store, NL",
+          "to": "/projects/2"
+        },
+        {
+          "label": "Exitus Educ",
+          "href": "https://exituseduc.com.br"
+        }
+      ]
+    },
+    {
+      "slug": "bcit",
+      "education": true,
+      "role": "Front-End Web Development",
+      "company": "BCIT · British Columbia Institute of Technology",
+      "url": "",
+      "summary": "Front-end web development program in Canada, focused on JavaScript, React and WordPress, building real projects from design to deploy.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "PHP",
+        "WordPress"
+      ],
+      "links": [
+        {
+          "label": "Wayfinder, Tours",
+          "to": "/projects/3"
+        },
+        {
+          "label": "Movie Database",
+          "to": "/projects/1"
+        }
+      ]
+    }
+  ]
+}

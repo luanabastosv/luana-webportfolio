@@ -10,6 +10,7 @@ import PageSingleProject from "../routes/PageSingleProject";
 import PageProposals from "../routes/PageProposals";
 import PageExplore from "../routes/PageExplore";
 import PageExperience from "../routes/PageExperience";
+import PageMyExperience from "../routes/PageMyExperience";
 import Nav from "../components/Nav";
 import TopBar from "../components/TopBar";
 import Footer from "../components/Footer";
@@ -21,7 +22,7 @@ import InteractiveBubble from "../components/InteractiveBubble";
 // Full-screen "show" pages: no scroll, no footer, own GSAP transitions
 const STAGE_ROUTES = ["/", "/explore", "/experience", "/about", "/projects"];
 // Stage pages that bring their own one-line header instead of the nav
-const BARE_ROUTES = ["/explore", "/projects"];
+const BARE_ROUTES = ["/explore", "/projects", "/experience"];
 
 function AppContent() {
   const location = useLocation();
@@ -56,7 +57,7 @@ function AppContent() {
           <Routes>
             <Route path="/" element={<PageHome />} />
             <Route path="/explore" element={<PageExplore />} />
-            <Route path="/experience" element={<PageExperience />} />
+            <Route path="/experience" element={<PageMyExperience />} />
             <Route
               path="/about"
               element={<PageExperience tag="[ 03 ] ./about" title="Get to know me" status="Page in progress" />}
