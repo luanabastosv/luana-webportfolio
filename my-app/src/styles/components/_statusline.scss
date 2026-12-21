@@ -1,0 +1,92 @@
+// ── Top status line (in the nav, where the logo was) ──
+.status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 2rem;
+  min-width: 0;
+
+  // new LB monogram, small and quiet; links home
+  .status-logo {
+    display: inline-flex;
+    color: var(--dark-color);
+    transition: opacity 0.2s ease;
+
+    svg { width: 16px; height: 16px; display: block; }
+    @media (hover: hover) {
+      &:hover { opacity: 0.6; }
+    }
+  }
+
+  > span {
+    font-family: var(--mono-font);
+    font-size: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: var(--ui-tracking);
+    color: var(--dark-color);
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+}
+
+// ── Spotify item inside the status line ──
+.status-line .now-playing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  max-width: min(42ch, 100%);
+  color: var(--dark-color);
+  text-decoration: none;
+
+  > span {
+    font-family: var(--mono-font);
+    font-size: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: var(--ui-tracking);
+    white-space: nowrap;
+  }
+
+  .np-label { color: var(--dark-color); font-weight: 300; opacity: 0.75; }
+
+  .np-track {
+    font-weight: 600;
+    opacity: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.2s ease;
+  }
+
+  // tiny equalizer: moves only while a track is playing
+  .np-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 9px;
+    color: var(--medium-color);
+
+    i {
+      width: 2px;
+      height: 30%;
+      background: currentColor;
+      transform-origin: bottom;
+    }
+  }
+
+  &.is-playing .np-bars i {
+    height: 100%;
+    animation: np-eq 0.9s ease-in-out infinite;
+    &:nth-child(2) { animation-delay: -0.3s; animation-duration: 0.7s; }
+    &:nth-child(3) { animation-delay: -0.6s; animation-duration: 1.1s; }
+    &:nth-child(4) { animation-delay: -0.15s; animation-duration: 0.8s; }
+  }
+
+  @media (hover: hover) {
+    &[href]:hover .np-track { opacity: 1; }
+  }
+}
+
+@keyframes np-eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50%      { transform: scaleY(1); }
+}

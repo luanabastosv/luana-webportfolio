@@ -357,12 +357,14 @@
         transition: transform 0.25s ease;
       }
 
-      &:hover {
-        background-color: var(--white);
-        color: var(--dark-color);
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--white);
+          color: var(--dark-color);
 
-        .arrow-icon {
-          transform: translateX(4px);
+          .arrow-icon {
+            transform: translateX(4px);
+          }
         }
       }
     }

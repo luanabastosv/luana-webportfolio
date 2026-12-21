@@ -6,7 +6,7 @@
     "title": "Lu.<span>Bastos</span>",
     "subheading": "&#123;&nbsp;&nbsp;&nbsp;&nbsp;Front-End <strong>Web Developer</strong> and <strong>UI/UX Designer</strong>&nbsp;&nbsp;&nbsp;&nbsp;&#125;",
     "description": [
-      "Fueled by creativity and curiosity, I bring <strong> energy, organization, and intention </strong> to everything I build.",
+      "Fueled by creativity and curiosity,<br>I bring <strong>energy, organization, and intention</strong> to everything I build.",
       "&nbsp;",
       "Whether it's crafting digital experiences or chasing waves, I'm all about flow and meaningful connection."
     ],
@@ -26,6 +26,9 @@
       "tech": "React + SAAS + API's",
       "uiux": "Figma + Adobe Illustrator",
       "image": "/assets/images/print-portfolio.png",
+      "images": [
+        "/assets/images/print-portfolio.png"
+      ],
       "link": "https://lubastos.com/",
       "overview": [
         "This portfolio was engineered with <strong>React</strong>, structured to deliver a performant and scalable interface showcasing my work and technical capabilities.",
@@ -43,6 +46,9 @@
       "tech": "React + SAAS + API's",
       "uiux": "Adobe XD + Adobe Illustrator",
       "image": "/assets/images/print-muvi.png",
+      "images": [
+        "/assets/images/print-muvi.png"
+      ],
       "link": "https://lubastos.com/muvi",
       "overview": [
         "This project was built using React with the goal of creating a movie database connected to the <strong>TMDB (The Movie Database) API.</strong>",
@@ -60,6 +66,10 @@
       "tech": "Shopify",
       "uiux": "Adobe Illustrator + Adobe Photoshop",
       "image": "/assets/images/print-nl.png",
+      "images": [
+        "/assets/images/projects/nl-1.jpg",
+        "/assets/images/projects/nl-2.jpg"
+      ],
       "link": "https://natallumen.com",
       "overview": [
         "This project was developed on <strong>Shopify</strong> to support a real charity event in Fortaleza, Brazil, providing a fully functional online store for selling physical products.",
@@ -77,6 +87,11 @@
       "tech": "Wordpress",
       "uiux": "Figma + Adobe Illustrator",
       "image": "/assets/images/print-wayfinder.png",
+      "images": [
+        "/assets/images/projects/wayfinder-1.jpg",
+        "/assets/images/projects/wayfinder-2.jpg",
+        "/assets/images/projects/wayfinder-3.jpg"
+      ],
       "link": "https://wayfinderatacama.bcitwebdeveloper.ca/",
       "overview": [
         "This project was built using <strong>WordPress</strong> to create a fully customizable tour showcase platform for a travel-focused business.",
@@ -93,7 +108,11 @@
       "title": "Studio Chao, Architecture",
       "tech": "Wordpress + GSAP",
       "uiux": "Figma + Adobe Illustrator",
-      "image": "/assets/images/print-studio-chao.png",
+      "image": "/assets/images/projects/chao-1.jpg",
+      "images": [
+        "/assets/images/projects/chao-1.jpg",
+        "/assets/images/projects/chao-2.jpg"
+      ],
       "link": "https://studiochao.com.br",
       "overview": [
         "This project was built using <strong>WordPress</strong> to create a fully customizable tour showcase platform for a travel-focused business.",

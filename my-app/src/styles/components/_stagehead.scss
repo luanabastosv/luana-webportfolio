@@ -1,0 +1,118 @@
+// ── Stage pages without the nav (chooser, projects…) ──────────────
+// The header takes the nav's place; content keeps the same top edge.
+.wrapper.wrapper--stage.wrapper--bare .wrapper-content {
+  padding-bottom: 2.5rem; // no mobile FAB here, so no extra room needed
+  @include mq(1050px) { padding-bottom: 3.5rem; }
+}
+
+.stage-page {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.375rem;
+  padding-top: 2.5rem;
+}
+
+.stage-head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  .stage-head-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .stage-logo {
+    display: inline-flex;
+    color: var(--dark-color);
+    transition: opacity 0.2s ease;
+    svg { width: 16px; height: 16px; display: block; }
+    @media (hover: hover) {
+      &:hover { opacity: 0.6; }
+    }
+  }
+
+  // "← back // title": back whispers, the title reads
+  .stage-crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .stage-back,
+  .stage-sep,
+  .stage-title {
+    font-family: var(--mono-font);
+    font-size: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: var(--ui-tracking);
+    line-height: 1;
+    color: var(--dark-color);
+    margin: 0;
+  }
+
+  .stage-back {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0.6;
+    font-weight: 300;
+    transition: opacity 0.2s ease;
+    @media (hover: hover) {
+      &:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    }
+  }
+  .stage-sep { opacity: 0.6; }
+  .stage-title { font-weight: 500; }
+}
+
+// compact scroll cue in the header row: count · short falling line · label
+.stage-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--dark-color);
+  font-family: var(--mono-font);
+  font-size: var(--font-ui);
+  letter-spacing: var(--ui-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  .hint-count { opacity: 0.85; }
+  .hint-track {
+    position: relative;
+    width: 1px;
+    height: 18px;
+    background: color-mix(in srgb, var(--dark-color) 22%, transparent);
+    overflow: hidden;
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0; top: -50%;
+      width: 1px; height: 50%;
+      background: var(--dark-color);
+      animation: hint-drop 1.8s cubic-bezier(.6,0,.4,1) infinite;
+    }
+  }
+  .hint-touch { display: none; }
+  @media (hover: none) {
+    .hint-desktop { display: none; }
+    .hint-touch { display: inline; }
+  }
+  // phones: header is tight, keep just the falling line
+  @media (max-width: 549px) { .hint-count, .hint-label { display: none; } }
+  @media (hover: hover) {
+    &:hover .hint-label { text-decoration: underline; text-underline-offset: 4px; }
+  }
+}

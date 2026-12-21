@@ -28,6 +28,10 @@
 
   --body-font: 'DM Sans', sans-serif;
   --heading-font: 'Bebas Neue', sans-serif;
+  // One small UI type style for everything that isn't the Funnel Display title
+  --font-ui: 11px;
+  --ui-tracking: 1.5px;
+  --title-font: 'Funnel Display', 'DM Sans', sans-serif;
   --mono-font: 'JetBrains Mono', 'Fira Code', monospace;
   
   --font-little: 10px;
@@ -41,9 +45,11 @@
 }
 
 [data-theme="happy-woods"] {
+  --grid-line: rgba(47, 107, 88, 0.06);
+  --grid-line-major: rgba(47, 107, 88, 0.13);
 --bkg-color: #FAFFFB;
---dark-color: #4E8F7A;      /* verde menta médio */
---medium-color: #9DC4D5;
+--dark-color: #2F6B58;      /* verde (6.2:1 no fundo) */
+--medium-color: #4F8DA3; /* 3.7:1, só texto grande/decoração */
 --light-color: #E8FF40;
 --white: #ffffff;
 
@@ -51,8 +57,8 @@
 --color-bg1: #ffffff;
 --color-bg2: #ffffff;
 
---color1: 78, 143, 122;
---color2: 157, 196, 213;
+--color1: 47, 107, 88;
+--color2: 79, 141, 163;
 --color3: 232, 255, 64;
 --color4: 190, 225, 210;
 --color5: 245, 255, 250;
@@ -64,9 +70,11 @@
 }
 
 [data-theme="surfing-sky"] {
+  --grid-line: rgba(2, 89, 221, 0.06);
+  --grid-line-major: rgba(2, 89, 221, 0.13);
     --bkg-color: #ffffff;
 --dark-color: #0259DD;
---medium-color: #84AFFB;
+--medium-color: #4F86F0; /* 3.5:1, só texto grande/decoração */
 --light-color: #DDE9FF;
 --white: #ffffff;
 
@@ -88,9 +96,11 @@
   --blending: screen;
 }
 [data-theme="strawberry-fields"] {
+  --grid-line: rgba(107, 60, 255, 0.06);
+  --grid-line-major: rgba(107, 60, 255, 0.13);
  --bkg-color: #FBFAFF;
 --dark-color: #6B3CFF;      /* roxo neon */
---medium-color: #B9A9FF;    /* lavanda */
+--medium-color: #8A70FF;    /* lavanda (3.5:1, só texto grande/decoração) */
 --light-color: #E6DFFF;     /* lilás claro */
 --white: #ffffff;
 
@@ -114,3 +124,41 @@
 
 
 
+
+
+// "Coding": purple page with white ink (key kept as "designing")
+[data-theme="designing"] {
+  --bkg-color: #8228F0;
+  --dark-color: #FFFFFF;        /* ink: 5.9:1 on the purple */
+  --medium-color: #EFE9FF;      /* pale lavender: 4.9:1 */
+  --light-color: #A066FF;
+  --white: #ffffff;
+  --bar-bg: #481388;            /* deep purple bars, white text */
+  // grid in a darker tone of the same purple (tone-on-tone, quieter than white)
+  --grid-line: rgba(60, 10, 140, 0.16);
+  --grid-line-major: rgba(60, 10, 140, 0.32);
+
+  --color-bg1: #8228F0;
+  --color-bg2: #7420E2;
+
+  // Monterey-like wash: magenta glow top-right, deep indigo bottom-left.
+  // Kept a touch deep so the soft-lavender UI text stays ≥ 4.5:1.
+  --bg-gradient:
+    radial-gradient(90% 75% at 92% 4%, #9226C0 0%, rgba(146, 38, 192, 0) 62%),
+    radial-gradient(70% 70% at 4% 100%, #3A0B95 0%, rgba(58, 11, 149, 0) 65%),
+    linear-gradient(160deg, #7A22E2 0%, #6C1ED8 48%, #5014B4 100%);
+  --bg-gradient-size: 100% 100%;
+  --orb-opacity: 0.3;
+  --photo-tint: var(--bkg-color);
+
+  --color1: 196, 70, 222;
+  --color2: 215, 170, 255;
+  --color3: 225, 90, 205;
+  --color4: 60, 14, 150;
+  --color5: 120, 40, 230;
+  --color6: 180, 110, 240;
+  --color7: 220, 190, 255;
+  --color-interactive: 214, 204, 255;
+
+  --blending: screen;
+}

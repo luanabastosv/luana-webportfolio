@@ -24,19 +24,23 @@
 
 @import './components/wrapper';
 @import './components/nav';
+@import './components/statusline';
 @import './components/topbar';
 @import './components/bottombar';
 @import './components/pagehome';
+@import './components/stagehead';
+@import './components/pageexplore';
+@import './components/pagework';
+@import './components/pagecase';
 @import './components/colorswitcher';
+@import './components/vibecoding';
 @import './components/pageabout';
 @import './components/interactivebubble';
-@import './components/cursor';
 @import './components/spotify';
-@import './components/pageprojects';
-@import './components/pagesingle';
 @import './components/footer';
 @import './components/pageproposals';
 @import './components/pageloader';
 
 
 
+@import './components/mobile';

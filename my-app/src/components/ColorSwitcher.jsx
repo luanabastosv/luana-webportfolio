@@ -2,10 +2,10 @@ import { useState, useRef, useEffect } from "react";
 import { useTheme } from "../context/ThemeContext";
 
 const themes = [
-  { name: "Sun",   key: "tangerine",         color: "#D94F00" },
-  { name: "Ocean", key: "surfing-sky",        color: "#0259DD" },
-  { name: "Woods", key: "happy-woods",        color: "#4E8F7A" },
-  { name: "Earth", key: "strawberry-fields",  color: "#6B3CFF" },
+  { name: "Coding",  key: "designing",         color: "#8228F0" },
+  { name: "Design",  key: "strawberry-fields", color: "#6B3CFF" },
+  { name: "Surfing", key: "surfing-sky",  color: "#0259DD" },
+  { name: "Skating", key: "happy-woods",  color: "#2F6B58" },
 ];
 
 function ColorSwitcher() {
@@ -34,11 +34,16 @@ function ColorSwitcher() {
   return (
     <div ref={switcherRef} className={`color-switcher ${isOpen ? "open" : ""}`}>
 
-      {/* Trigger — matches "see my work" line-arrow style */}
-      <button className="fab-icon" onClick={() => setIsOpen(!isOpen)}>
+      <button
+        className="fab-icon"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label={`Choose my vibe (current: ${current.name})`}
+      >
         <span className="theme-dot" style={{ background: current.color }} />
-        <span className="theme-label">{current.name}</span>
-        <span className="line-arrow">→</span>
+        <span className="theme-label">
+          <span className="label-full">Choose my vibe</span>
+          <span className="label-short">Vibe</span>
+        </span>
       </button>
 
       {/* Dropdown */}

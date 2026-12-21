@@ -83,11 +83,13 @@
             animation: spin 3s linear infinite;
           }
 
-          &:hover {
-            background-color: var(--light-color);
-            color: var(--white);
-            border: 2px solid var(--medium-color);
-            box-shadow: 3px 3px 0 var(--medium-color);
+          @media (hover: hover) {
+            &:hover {
+              background-color: var(--light-color);
+              color: var(--white);
+              border: 2px solid var(--medium-color);
+              box-shadow: 3px 3px 0 var(--medium-color);
+            }
           }
         }
       }

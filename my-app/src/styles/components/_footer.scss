@@ -15,9 +15,11 @@ footer {
     svg {
       width: 65px;
     }
-    :hover {
-        color: var(--medium-color);
+    @media (hover: hover) {
+      :hover {
+          color: var(--medium-color);
         
+      }
     }
   }
   div {
@@ -34,8 +36,10 @@ footer {
       padding: 0;
       margin: 0;
       li {
-        :hover {
-            text-decoration: underline;
+        @media (hover: hover) {
+          :hover {
+              text-decoration: underline;
+          }
         }
       }
     }

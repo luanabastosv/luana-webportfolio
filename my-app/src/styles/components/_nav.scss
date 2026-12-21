@@ -29,7 +29,7 @@ nav {
   border-radius: 45px;
   border: none;
 
-  background: var(--medium-color);
+  background: var(--bar-bg, var(--dark-color));
   color: var(--white);
   font-size: 2rem;
 
@@ -40,9 +40,10 @@ nav {
   cursor: pointer;
   transition: 0.25s ease;
 
-  &:hover {
-    scale: 1.08;
-    background: var(--dark-color);
+  @media (hover: hover) {
+    &:hover {
+      scale: 1.08; // keep the ink background so the white icon stays readable
+    }
   }
 }
 
@@ -60,7 +61,7 @@ nav {
   bottom: 45px;
   left: 0;
 
-  background: var(--medium-color);
+  background: var(--bar-bg, var(--dark-color));
   backdrop-filter: blur(12px);
   padding: .7rem 1rem;
 
@@ -96,7 +97,7 @@ nav {
       gap: 0.3rem;
       cursor: pointer;
 
-      opacity: 0.5;
+      opacity: 0.75;
       transition: 0.25s ease;
 
       img {
@@ -120,8 +121,10 @@ nav {
         font-weight: 800;
       }
 
-      &:hover {
-        opacity: 1;
+      @media (hover: hover) {
+        &:hover {
+          opacity: 1;
+        }
       }
     }
   }
@@ -140,7 +143,7 @@ nav {
 
 .mobile-header {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 3.5rem;
   margin-bottom: 0;
 
@@ -151,7 +154,6 @@ nav {
 
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 2rem;
 
   z-index: 999;
@@ -170,8 +172,10 @@ nav {
 
       transition: 0.2s ease;
 
-      &:hover {
-        color: var(--light-color);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--light-color);
+        }
       }
     }
   }
@@ -224,7 +228,9 @@ nav {
       line-height: 1;
       transition: opacity 0.2s ease;
 
-      &:hover { opacity: 0.5; }
+      @media (hover: hover) {
+        &:hover { opacity: 0.5; }
+      }
     }
 
     /* Right section — holds switcher + hamburger */
@@ -246,7 +252,9 @@ nav {
       padding: 0;
       transition: opacity 0.2s ease;
 
-      &:hover      { opacity: 0.45; }
+      @media (hover: hover) {
+        &:hover      { opacity: 0.45; }
+      }
       &.is-open svg { opacity: 0.7; }
     }
 
@@ -290,8 +298,12 @@ nav {
           z-index: 0;
         }
 
-        &:hover::before  { transform: scaleX(1); }
-        &:hover          { color: var(--bkg-color); }
+        @media (hover: hover) {
+          &:hover::before  { transform: scaleX(1); }
+        }
+        @media (hover: hover) {
+          &:hover          { color: var(--bkg-color); }
+        }
 
         .dd-label,
         .dd-arrow { position: relative; z-index: 1; }

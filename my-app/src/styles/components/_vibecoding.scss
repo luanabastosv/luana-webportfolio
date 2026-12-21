@@ -1,0 +1,72 @@
+// ── Coding vibe: secondary text steps back so the title leads ──
+// White stays only on the title and the "See my work" button.
+// Everything else uses a soft lavender (--ink-soft), still ≥ 4.5:1 on the
+// purple background, and the divider becomes a translucent line.
+[data-theme="designing"] {
+  --ink-soft: #E6DBFF;
+
+  .status-line {
+    .status-logo { color: var(--ink-soft); }
+    > span { color: var(--ink-soft); opacity: 1; }
+  }
+  .status-line .now-playing {
+    color: var(--ink-soft);
+    .np-label { color: var(--ink-soft); font-weight: 300; }
+    .np-track { color: #fff; font-weight: 600; opacity: 1; }
+  }
+
+  .color-switcher .fab-icon {
+    color: var(--ink-soft);
+    .theme-dot { box-shadow: 0 0 0 1px var(--ink-soft); }
+  }
+  .nav-hamburger { color: var(--ink-soft); }
+
+  .top-bar p {
+    color: rgba(226, 212, 255, 0.72);
+    strong { color: var(--ink-soft); font-weight: 500; }
+    &::after { color: var(--ink-soft); }
+  }
+
+  .page-home {
+    .hero-rule { background: rgba(255, 255, 255, 0.3); }
+
+    .hero-bottom p,
+    .hero-bottom .hero-bottom-right p {
+      color: var(--ink-soft);
+      opacity: 1;
+      strong { font-weight: 500; color: #fff; }
+    }
+
+    .hero-hint {
+      color: var(--ink-soft);
+      .hint-count { opacity: 1; }
+      .hint-track { background: rgba(255, 255, 255, 0.18); }
+      .hint-track::after { background: var(--ink-soft); }
+    }
+  }
+
+  .stage-head {
+    .stage-logo, .stage-back, .stage-sep { color: var(--ink-soft); }
+    .stage-title { color: #fff; }
+  }
+  .stage-hint {
+    color: var(--ink-soft);
+    .hint-track { background: rgba(255, 255, 255, 0.18); }
+    .hint-track::after { background: var(--ink-soft); }
+  }
+
+  .page-work .work-row:not(.is-active) .work-link {
+    .work-index, .work-meta { color: var(--ink-soft); }
+  }
+
+  .page-case {
+    .case-kicker, .case-pager, .case-meta dt, .case-tabs button:not(.is-active) { color: var(--ink-soft); }
+    .case-tabs button:not(.is-active) { opacity: 1; }
+    .case-panel p { color: var(--ink-soft); opacity: 1; strong { color: #fff; } }
+    .case-meta dd { color: var(--ink-soft); opacity: 1; }
+    .case-url, .case-shot-count, .case-shot-nav button { color: var(--ink-soft); }
+    @media (hover: hover) {
+      .case-shot-nav button:hover { color: #fff; }
+    }
+  }
+}

@@ -17,22 +17,23 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--dark-color);
       flex-shrink: 0;
       transition: transform 0.2s ease;
     }
 
     .theme-label {
       font-family: var(--mono-font);
-      font-size: var(--font-little);
+      font-size: var(--font-ui);
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: var(--ui-tracking);
     }
 
     .line-arrow {
       display: flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: var(--font-little);
+      font-size: var(--font-ui);
       transition: gap 0.3s ease;
 
       &::before {
@@ -45,8 +46,12 @@
       }
     }
 
-    &:hover .theme-dot    { transform: scale(1.4); }
-    &:hover .line-arrow::before { width: 2.8rem; }
+    @media (hover: hover) {
+      &:hover .theme-dot    { transform: scale(1.4); }
+    }
+    @media (hover: hover) {
+      &:hover .line-arrow::before { width: 2.8rem; }
+    }
   }
 
   // ── Dropdown ───────────────────────────────────────
@@ -83,14 +88,15 @@
         width: 9px;
         height: 9px;
         border-radius: 50%;
+        box-shadow: 0 0 0 1px var(--dark-color);
         flex-shrink: 0;
       }
 
       .theme-name {
         font-family: var(--mono-font);
-        font-size: var(--font-little);
+        font-size: var(--font-ui);
         text-transform: uppercase;
-        letter-spacing: 1.5px;
+        letter-spacing: var(--ui-tracking);
         color: var(--dark-color);
       }
 
@@ -100,7 +106,9 @@
         .swatch { outline: 2px solid var(--bkg-color); outline-offset: 1px; }
       }
 
-      &:hover:not(.active) { background: rgba(0, 0, 0, 0.05); }
+      @media (hover: hover) {
+        &:hover:not(.active) { background: rgba(0, 0, 0, 0.05); }
+      }
     }
   }
 
@@ -111,9 +119,15 @@
   }
 }
 
+// Short label inside the mobile menu, full label on desktop
+.color-switcher .label-short { display: none; }
+
 // ── Mobile — dropdown appears above the FAB ────────
 @media (max-width: 1050px) {
   .color-switcher {
+    .label-full  { display: none; }
+    .label-short { display: inline; }
+
     .theme-list {
       top: auto;
       bottom: calc(100% + 0.5rem);

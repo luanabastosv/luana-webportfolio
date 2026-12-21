@@ -4,13 +4,13 @@ const NOW_PLAYING_ENDPOINT =
 const RECENTLY_PLAYED_ENDPOINT =
   "https://api.spotify.com/v1/me/player/recently-played?limit=1";
 
-const {
-  SPOTIFY_CLIENT_ID,
-  SPOTIFY_CLIENT_SECRET,
-  SPOTIFY_REFRESH_TOKEN,
-} = process.env;
-
 async function getAccessToken() {
+  const {
+    SPOTIFY_CLIENT_ID,
+    SPOTIFY_CLIENT_SECRET,
+    SPOTIFY_REFRESH_TOKEN,
+  } = process.env;
+
   const basic = Buffer.from(
     `${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`
   ).toString("base64");
@@ -55,6 +55,7 @@ export default async function handler(req, res) {
           artist: track.artists.map((a) => a.name).join(", "),
           album: track.album.name,
           cover: track.album.images[0]?.url,
+          url: track.external_urls?.spotify,
         });
       }
     }
@@ -81,6 +82,7 @@ export default async function handler(req, res) {
       artist: track.artists.map((a) => a.name).join(", "),
       album: track.album.name,
       cover: track.album.images[0]?.url,
+      url: track.external_urls?.spotify,
       playedAt: item.played_at,
     });
   } catch (err) {

@@ -1,0 +1,204 @@
+// ── Back link on the experience placeholder ─────────
+.experience-back {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--mono-font);
+  font-size: var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: var(--ui-tracking);
+  color: var(--dark-color);
+  transition: color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover { text-decoration: underline; text-underline-offset: 4px; }
+  }
+}
+
+// ── Explore: choose a path ──────────────────────────
+.page-explore {
+  .explore-panels {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid var(--dark-color);
+
+    @include mq(850px) {
+      flex-direction: row;
+    }
+  }
+
+  .explore-panel {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: var(--dark-color);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: flex-grow 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+
+    & + .explore-panel {
+      border-top: 1.5px solid var(--dark-color);
+    }
+
+    // fill wipe from the bottom
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--dark-color);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+      z-index: -1;
+    }
+
+    // engineering grid that shows on hover
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .panel-index,
+    .panel-tag {
+      font-family: var(--mono-font);
+      font-size: var(--font-ui);
+      letter-spacing: var(--ui-tracking);
+      transition: color 0.3s ease;
+    }
+
+    .panel-tag { opacity: 0.75; }
+
+    .panel-title {
+      font-family: var(--title-font);
+      font-size: clamp(2.2rem, 8vw, 3.2rem);
+      font-weight: 300;
+      text-transform: none;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin: 0 0 0.6rem;
+      // mask for the reveal, with room so letters aren't cut
+      overflow: hidden;
+      padding: 0.06em 0.04em 0.04em;
+      color: inherit;
+
+      .panel-title-line { display: block; white-space: nowrap; }
+      .panel-title-inner { display: inline-block; }
+    }
+
+    .panel-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .panel-desc {
+      font-family: var(--mono-font);
+      font-size: var(--font-ui);
+      text-transform: uppercase;
+      letter-spacing: var(--ui-tracking);
+      line-height: 1.8;
+      margin: 0;
+      font-weight: 400; // global p is weight 100, too thin at 11px
+      color: inherit;
+      opacity: 0.85;
+      max-width: 28ch;
+    }
+
+    .panel-arrow {
+      font-family: var(--mono-font);
+      font-size: 1.6rem;
+      line-height: 1;
+      transition: transform 0.45s ease, color 0.3s ease;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        &::before { transform: scaleY(1); }
+        &::after  { opacity: 1; }
+        color: var(--bkg-color);
+
+        .panel-index { color: var(--bkg-color); }
+        .panel-arrow { transform: translateX(8px) rotate(-45deg); color: var(--bkg-color); }
+      }
+    }
+
+    @include mq(850px) {
+      padding: 1.5rem;
+
+      & + .explore-panel {
+        border-top: none;
+        border-left: 1.5px solid var(--dark-color);
+      }
+
+      @media (hover: hover) {
+        &:hover { flex-grow: 1.4; }
+      }
+
+      .panel-title { font-size: clamp(2.6rem, 4.4vw, 5.2rem); }
+      .panel-arrow { font-size: 2.2rem; }
+    }
+  }
+}
+
+// ── Experience (placeholder) ────────────────────────
+.page-experience {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .experience-soon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+
+    .soon-tag,
+    .soon-text {
+      font-family: var(--mono-font);
+      font-size: var(--font-ui);
+      letter-spacing: var(--ui-tracking);
+      text-transform: uppercase;
+      color: var(--dark-color);
+      opacity: 0.85;
+      margin: 0;
+    }
+
+    h1 {
+      font-family: var(--title-font);
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 300;
+      text-transform: none;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--dark-color);
+      margin: 0;
+    }
+
+    .blink { animation: cursor-blink 1s step-end infinite; }
+  }
+}

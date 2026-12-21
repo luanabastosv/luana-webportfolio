@@ -1,0 +1,204 @@
+// ── My Projects: project index ───────────────────────
+.page-work {
+  .work-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-row {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    list-style: none;
+    transition: opacity 0.4s ease;
+
+    &--end { flex: 0 0 0; }
+  }
+
+  // the rule above each row (drawn in on load)
+  .work-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1.5px;
+    background: var(--dark-color);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .work-link {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    grid-template-areas:
+      "index title arrow"
+      "index meta  arrow";
+    align-content: center;
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.4rem;
+    padding: 0 0.25rem;
+    color: var(--dark-color);
+    text-decoration: none;
+    text-transform: none;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    // fill wipe from the bottom on hover
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--dark-color);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+      z-index: -1;
+    }
+
+    @include mq(850px) {
+      grid-template-columns: 4rem minmax(0, 1fr) minmax(14rem, 24rem) 3rem;
+      grid-template-areas: "index title meta arrow";
+      column-gap: 1.5rem;
+      padding: 0 1rem;
+    }
+  }
+
+  .work-index {
+    grid-area: index;
+    align-self: start;
+    padding-top: 0.6em;
+    font-family: var(--mono-font);
+    font-size: var(--font-ui);
+    letter-spacing: var(--ui-tracking);
+
+    @include mq(850px) { align-self: center; padding-top: 0; }
+  }
+
+  .work-title {
+    grid-area: title;
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: clamp(1.7rem, 4.2vw, 4.4rem);
+    font-weight: 300;
+    text-transform: none;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: inherit;
+    // mask for the reveal, with room so descenders aren't cut
+    overflow: hidden;
+    padding: 0.08em 0.04em 0.12em;
+    // phones: long names wrap; desktop keeps one line
+    @include mq(850px) { white-space: nowrap; }
+
+    .work-title-inner { display: inline-block; }
+  }
+
+  .work-meta {
+    grid-area: meta;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-family: var(--mono-font);
+    font-size: var(--font-ui);
+    letter-spacing: var(--ui-tracking);
+    text-transform: uppercase;
+    line-height: 1.4;
+
+    span:last-child { opacity: 0.7; }
+
+    // phones: one line, stack only
+    @media (max-width: 849px) {
+      span:last-child { display: none; }
+    }
+  }
+
+  .work-arrow {
+    grid-area: arrow;
+    justify-self: end;
+    font-size: 1.4rem;
+    transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  // hover: the row fills, the others step back
+  @media (hover: hover) {
+    .work-list.has-active .work-row:not(.is-active):not(.work-row--end) { opacity: 0.35; }
+
+    .work-row.is-active .work-link {
+      color: var(--bkg-color);
+      &::before { transform: scaleY(1); }
+      .work-arrow { transform: translateX(-6px) rotate(-45deg); }
+    }
+  }
+}
+
+// ── Floating preview ─────────────────────────────────
+.work-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: clamp(220px, 24vw, 420px);
+  aspect-ratio: 16 / 10;
+  pointer-events: none;
+  display: none;
+
+  @media (hover: hover) and (min-width: 850px) { display: block; }
+
+  .work-preview-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bar-bg, var(--dark-color));
+    box-shadow: 0 0 0 1.5px var(--dark-color), 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+    transform: scale(0.6);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+
+  &.is-visible .work-preview-frame { transform: scale(1); opacity: 1; }
+
+  .work-shot {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+
+    &.is-active { clip-path: inset(0 0 0 0); }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+  }
+
+  // shown when a project has no screenshot yet
+  .work-shot-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    color: #fff;
+    background: var(--bar-bg, var(--dark-color));
+  }
+}

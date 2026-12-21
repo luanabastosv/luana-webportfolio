@@ -1,0 +1,386 @@
+// ════════════════════════════════════════════════════════════════
+// Phones (< 850px): an immersive, low-text version of the stage pages.
+// Desktop is untouched: everything below is either hidden by default
+// or scoped to the max-width query.
+// ════════════════════════════════════════════════════════════════
+
+.hint-icon,
+.hero-role { display: none; }
+
+@media (max-width: 849px) {
+
+  // smaller UI labels and body text, so the titles lead and pages fit more
+  :root {
+    --font-ui: 10px;
+    --ui-tracking: 1.2px;
+  }
+  .page-case .case-panel p,
+  .page-case .case-learned { font-size: 0.75rem; line-height: 1.75; }
+
+  // ── Chrome: no marquee, no status text on the show pages ──
+  // the same chrome on every page: no marquee, just the logo in one spot
+  .top-bar { display: none; }
+
+  .mobile-header {
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.25rem;
+
+    // keep only the LB mark
+    .status-line > span,
+    .status-line .now-playing { display: none; }
+    .status-logo svg { width: 20px; height: 20px; }
+  }
+
+  // bare stage pages: header sits where the mobile header would
+  .wrapper.wrapper--stage.wrapper--bare .wrapper-content { padding-top: 0.25rem; }
+  .stage-page { padding-top: calc(1.75rem - 5px); gap: 2rem; } // logo lands where the home header puts it
+
+  // ── Shared stage header: icons instead of words ──
+  .stage-head {
+    .stage-head-left { gap: 1.5rem; }
+    .stage-logo svg { width: 20px; height: 20px; }
+    // back stays a written button; only the "// title" goes
+    .stage-sep,
+    .stage-title { display: none; }
+
+    .stage-back {
+      font-size: var(--font-ui);
+      padding: 0.5rem 0;
+      opacity: 0.85;
+    }
+  }
+
+  // scroll cue: falling line + chevron, no text
+  .stage-hint {
+    flex-direction: column;
+    gap: 0.25rem;
+    .hint-count, .hint-label { display: none; }
+    .hint-track { height: 22px; }
+  }
+
+  .hint-icon {
+    display: block;
+    width: 14px;
+    height: 14px;
+    animation: hint-bob 1.8s ease-in-out infinite;
+    svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  }
+
+  // ── Home: name, face, swipe. Nothing else ──
+  .page-home {
+    .hero-bottom-wrap { display: none; }
+
+    .hero-name-row { padding-top: 0; gap: 3rem; }
+
+    .hero-title { font-size: clamp(2.6rem, 11.5vw, 3.4rem); }
+
+    .hero-photo {
+      --size: 64px;
+      right: calc(var(--size) * -0.15);
+      top: calc(var(--size) * -1.05);
+    }
+
+    .hero-hint {
+      gap: 0.4rem;
+      .hint-count, .hint-label { display: none; }
+      .hint-track { height: 44px; }
+    }
+  }
+
+  // floating menu: icons only (labels stay as alt text for screen readers)
+  .mobile-fab-menu {
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    li > button > p,
+    .theme-label { display: none; }
+    li > button {
+      width: 36px;
+      height: 36px;
+      img { width: 18px; height: 18px; flex-shrink: 0; }
+    }
+    .color-switcher .fab-icon { width: 36px; height: 36px; justify-content: center; }
+  }
+
+  // the floating menu button stays (it's already an icon)
+  .wrapper--stage .wrapper-content { padding-bottom: 6rem; }
+
+  // ── Chooser: big titles, no descriptions or paths ──
+  .page-explore {
+    .panel-tag,
+    .panel-desc { display: none; }
+
+    .explore-panel { padding: 1rem 1.25rem 1.1rem; }
+
+    .panel-title { font-size: clamp(2rem, 9vw, 2.6rem); margin: 0; }
+
+    .panel-foot {
+      position: absolute;
+      right: 1.25rem;
+      bottom: 1.1rem;
+    }
+  }
+
+  // ── Project list: just the title and a quiet arrow (no tech text) ──
+  .page-work {
+    .work-link {
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      grid-template-areas: "index title arrow";
+      column-gap: 0.9rem;
+    }
+    .work-meta { display: none; }
+    .work-index { align-self: center; padding-top: 0; }
+    .work-title { font-size: clamp(1.4rem, 6.4vw, 1.9rem); }
+    .work-arrow {
+      align-self: center;
+      font-size: 1.1rem;
+      opacity: 0.6;
+    }
+  }
+
+  // ── Project case: screenshot, title, tabs, text ──
+  .page-case {
+    .case-body { gap: 1.5rem; }
+    .case-kicker,
+    .case-meta dt,
+    .url-text { display: none; }
+
+    .case-title { font-size: clamp(1.5rem, 6.6vw, 2rem); }
+
+    // wider side margins than the other pages, so the content breathes
+
+    // the page never scrolls, in any direction; the inline padding keeps
+    // the frame's corner ticks inside the clipped area
+    .case-body {
+      overflow: hidden;
+      padding-inline: calc(1.5rem + 7px); // wider margins for the content only; the header stays put
+      margin-inline: -7px;
+    }
+
+    // order on phones: title → scroll cue + screenshot → tabs + text → tech
+    .case-body { flex-direction: column; justify-content: flex-start; gap: 0; }
+    .case-info { display: contents; }
+    .case-top { order: 1; margin-bottom: 1rem; }
+    .case-browser { order: 2; margin-bottom: 1.5rem; }
+    .case-reader { order: 3; }
+    .case-meta { order: 4; }
+    // no bar above the frame: swipe changes pages, a tag on the image says "scroll"
+    .case-browser-bar { display: none; }
+    .case-progress { display: none; } // the tag is enough on phones
+    .case-tag {
+      position: absolute;
+      left: 0.6rem;
+      bottom: 0.6rem;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.6rem 0.3rem 0.45rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bkg-color) 70%, transparent);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--dark-color);
+      font-family: var(--mono-font);
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      pointer-events: none;
+
+      svg {
+        width: 9px;
+        height: 9px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        animation: hint-bob 1.8s ease-in-out infinite;
+      }
+    }
+
+    // finger-sized targets (≈40px) while the marks stay small
+    .case-pager {
+      margin-right: -0.4rem;
+      button { min-height: 40px; padding: 0 0.4rem; display: inline-flex; align-items: center; }
+    }
+
+    // bar: shot controls left, cue right; a little away from the pager
+    .case-browser-bar { margin-top: 0.9rem; }
+    .case-shot-nav {
+      gap: 0;
+      margin-left: -14px !important;
+      button { width: 40px; height: 40px; svg { width: 11px; height: 11px; } }
+    }
+    .case-view-hint {
+      min-height: 40px;
+      .view-long { display: none; }
+      .view-short { display: inline; }
+    }
+
+    // tabs: four equal cells, the active line under the whole cell
+    .case-tabs {
+      flex-wrap: nowrap;
+      gap: 0;
+      button {
+        flex: 1;
+        justify-content: center;
+        padding: 0.6rem 0 0.8rem;
+      }
+    }
+
+    // the tech lines stay pinned to the bottom
+    .case-meta { margin-top: auto; padding-top: 1rem; }
+
+    // tech becomes two quiet lines, no labels
+    .case-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      dd { font-weight: 300; opacity: 0.75; }
+    }
+  }
+
+
+  // viewer bar on phones: the site link on the left, × on the right
+  .case-viewer .viewer-bar {
+    .case-shot-nav { display: none; }
+    > span:empty { display: none; }
+    // inset from the window edges, so link and × sit away from the screen sides
+    padding-inline: 0.5rem;
+    bottom: calc(100% + 0.4rem);
+    .viewer-url { text-align: left; font-size: var(--font-ui); padding: 0.8rem 0; }
+    .viewer-close { width: 40px; height: 40px; margin-right: -4px; }
+  }
+
+  // ── Home: job title under the name ──
+  .page-home .hero-role {
+    display: block;
+    // sits right under the name: cancels most of the row gap above it
+    margin: calc(0.6rem - 40px) 0 0;
+    text-align: center;
+    font-family: var(--mono-font);
+    font-size: var(--font-ui);
+    font-weight: 400;
+    letter-spacing: var(--ui-tracking);
+    text-transform: uppercase;
+    color: var(--ink-soft, var(--dark-color));
+    span { margin: 0 0.4em; opacity: 0.6; }
+  }
+
+  // ── Vibe picker: a pill like the menu, opening above it ──
+  // the list anchors to the menu pill itself, not to the small dot
+  .mobile-fab-menu .color-switcher {
+    position: static;
+
+    .theme-list {
+      top: auto;
+      bottom: calc(100% + 0.6rem);
+      left: 0;
+      right: auto;
+      transform: translateY(6px);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.1rem;
+      padding: 0.4rem;
+      min-width: 0;
+      border: 0;
+      border-radius: 1.25rem;
+      background: var(--bar-bg, var(--dark-color));
+      backdrop-filter: blur(12px);
+
+      .theme-item {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        opacity: 1;
+        transform: none;
+        gap: 0.6rem;
+        padding: 0.6rem 1rem 0.6rem 0.75rem;
+        border: 0;
+        border-radius: 2rem;
+        background: transparent;
+
+        .swatch {
+          width: 10px;
+          height: 10px;
+          box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+          outline: none;
+        }
+        .theme-name {
+          color: var(--white, #fff);
+          font-size: 10px;
+          opacity: 0.6;
+        }
+
+        &.active {
+          background: rgba(255, 255, 255, 0.16);
+          .theme-name { opacity: 1; }
+          .swatch { outline: none; box-shadow: 0 0 0 1.5px #fff; }
+        }
+      }
+    }
+
+    &.open .theme-list { transform: translateY(0); }
+
+    // the current-vibe dot keeps a ring so it shows on any theme
+    .fab-icon .theme-dot { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
+  }
+}
+
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint-icon { animation: none; }
+}
+
+// ════════════════════════════════════════════════════════════════
+// Touch screens (no hover): hover effects are only applied where a
+// real hover exists (see the @media (hover: hover) wrappers), so
+// nothing sticks after a tap. In their place, a tap gets its own
+// feedback: a press scale on buttons, and the fill that a mouse
+// would show on hover plays when a panel or row is chosen.
+// ════════════════════════════════════════════════════════════════
+@media (hover: none) {
+  a, button { -webkit-tap-highlight-color: transparent; }
+
+  // press feedback on every round/compact control
+  // (not the scroll hints: GSAP animates their opacity/transform on entry)
+  .stage-back,
+  .case-url,
+  .case-shot-nav button,
+  .case-tabs button,
+  .mobile-fab,
+  .mobile-fab-menu li > button,
+  .color-switcher .fab-icon {
+    transition: transform 0.18s ease, opacity 0.18s ease;
+    &:active { transform: scale(0.9); opacity: 0.8; }
+  }
+
+  .hero-photo { cursor: pointer; touch-action: manipulation; }
+
+  // explore: pressing a panel fills it, like the hover on desktop
+  .explore-panel {
+    &.is-pressed,
+    &.is-picked {
+      &::before { transform: scaleY(1); }
+      &::after  { opacity: 1; }
+      color: var(--bkg-color);
+      .panel-index { color: var(--bkg-color); }
+      .panel-arrow { transform: translateX(8px) rotate(-45deg); color: var(--bkg-color); }
+    }
+  }
+
+  // projects: the tapped row fills, the others step back
+  .page-work .work-row.is-tapped .work-link {
+    color: var(--bkg-color);
+    .work-index { color: var(--bkg-color); }
+    &::before { transform: scaleY(1); }
+    .work-arrow { opacity: 1; transform: translateX(-4px) rotate(-45deg); }
+  }
+  .work-list:has(.is-tapped) .work-row:not(.is-tapped):not(.work-row--end) {
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+  }
+}

@@ -1,120 +1,157 @@
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import projectsData from "../data/website-content.json";
-import { Code2, Film, ShoppingBag, Compass, ChevronLeft, ChevronRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
+import StageHeader from "../components/StageHeader";
+import useStageScroll from "../hooks/useStageScroll";
+import data from "../data/website-content.json";
 
-const ICONS = [Code2, Film, ShoppingBag, Compass];
+gsap.registerPlugin(ScrambleTextPlugin);
 
+const SCRAMBLE = "01<>/{}#_";
+const pad = (n) => String(n).padStart(2, "0");
+
+// Project index: one big row per project, a screenshot preview follows the
+// cursor on hover. Fits one screen; the case study opens on click.
 function PageProjects() {
   const navigate = useNavigate();
-  const { projects } = projectsData;
-  const carouselRef = useRef(null);
+  const { projects } = data;
+  const rootRef = useRef(null);
+  const previewRef = useRef(null);
+  const leaving = useRef(false);
+  const [active, setActive] = useState(null);
+  const [tapped, setTapped] = useState(null); // touch: the row fills before leaving
 
-  // pinned = clicked and stays open; hovered = temporary on mouse over
-  const [pinned,  setPinned]  = useState(null);
-  const [hovered, setHovered] = useState(null);
-
-  const active = hovered ?? pinned;
-
-  // Close pinned when clicking outside the carousel
   useEffect(() => {
-    function onOutside(e) {
-      if (carouselRef.current && !carouselRef.current.contains(e.target)) {
-        setPinned(null);
-      }
-    }
-    document.addEventListener("mousedown", onOutside);
-    return () => document.removeEventListener("mousedown", onOutside);
+    const root = rootRef.current;
+    const ctx = gsap.context(() => {
+      gsap.timeline({ defaults: { ease: "expo.out" } })
+        .fromTo(".stage-curtain",
+          { scaleY: 1, transformOrigin: "top" },
+          { scaleY: 0, duration: 0.8, ease: "expo.inOut" })
+        .from(".stage-head > *", { opacity: 0, y: 10, stagger: 0.08, duration: 0.6 }, "-=0.3")
+        .from(".work-line", { scaleX: 0, transformOrigin: "left", stagger: 0.07, duration: 1.1, ease: "expo.inOut" }, "-=0.5")
+        .from(".work-title-inner", { yPercent: 110, stagger: 0.07, duration: 1 }, "<0.25")
+        .from(".work-row .work-index, .work-row .work-meta, .work-row .work-arrow",
+          { opacity: 0, stagger: 0.02, duration: 0.6 }, "<0.2");
+
+      // preview follows the pointer (desktop only)
+      const preview = previewRef.current;
+      gsap.set(preview, { xPercent: -50, yPercent: -50 });
+      const xTo = gsap.quickTo(preview, "x", { duration: 0.6, ease: "power3.out" });
+      const yTo = gsap.quickTo(preview, "y", { duration: 0.6, ease: "power3.out" });
+      const rTo = gsap.quickTo(preview, "rotation", { duration: 0.8, ease: "power3.out" });
+      let lastX = 0;
+      const onMove = (e) => {
+        xTo(e.clientX);
+        yTo(e.clientY);
+        rTo(gsap.utils.clamp(-8, 8, (e.clientX - lastX) * 0.4)); // tilt with speed
+        lastX = e.clientX;
+      };
+      window.addEventListener("mousemove", onMove);
+      return () => window.removeEventListener("mousemove", onMove);
+    }, root);
+    return () => ctx.revert();
   }, []);
 
-  const goPrev = () => {
-    if (pinned === null) return;
-    setPinned((p) => (p - 1 + projects.length) % projects.length);
+  const leave = (to) => {
+    if (leaving.current) return;
+    leaving.current = true;
+    setActive(null);
+    const root = rootRef.current;
+    const up = to === "/explore";
+    gsap.timeline({ onComplete: () => navigate(to) })
+      .to(root.querySelectorAll(".work-title-inner"), {
+        yPercent: up ? 110 : -110, stagger: 0.03, duration: 0.45, ease: "power3.in",
+      })
+      .to(root.querySelectorAll(".stage-head, .work-index, .work-meta, .work-arrow, .work-line"), {
+        opacity: 0, duration: 0.3, ease: "power2.in",
+      }, 0)
+      .fromTo(root.querySelector(".stage-curtain"),
+        { scaleY: 0, transformOrigin: up ? "top" : "bottom" },
+        { scaleY: 1, duration: 0.6, ease: "expo.inOut" }, 0.2);
   };
-  const goNext = () => {
-    if (pinned === null) return;
-    setPinned((p) => (p + 1) % projects.length);
+
+  // up: back to the chooser · down: next section
+  useStageScroll({ onUp: () => leave("/explore"), onDown: () => leave("/about") });
+
+  const onEnter = (i, e) => {
+    setActive(i);
+    const title = e.currentTarget.querySelector(".work-title-inner");
+    gsap.to(title, {
+      duration: 0.6,
+      scrambleText: { text: title.dataset.text, chars: SCRAMBLE, speed: 0.9 },
+    });
   };
 
   return (
-    <main>
-      <section className="page-projects">
+    <main className="stage-main" ref={rootRef}>
+      <section className="page-work stage-page">
+        <StageHeader
+          title="my projects"
+          onBack={() => leave("/explore")}
+          cue={{
+            count: `${pad(projects.length)} projects`,
+            label: "Next: About me",
+            touchLabel: "About me",
+            onClick: () => leave("/about"),
+            ariaLabel: "Keep scrolling to About me",
+          }}
+        />
 
-        <div className="projects-header">
-          <span className="projects-label">Selected work</span>
-          <h2>Projects</h2>
-        </div>
-
-        <div className="projects-carousel-wrapper" ref={carouselRef}>
-        <div className="projects-carousel">
-          {projects.map((project, i) => {
-            const Icon     = ICONS[i] ?? Code2;
-            const num      = String(i + 1).padStart(2, "0") + ".";
-            const isActive = active === i;
-
-            return (
-              <div
-                key={i}
-                className={`carousel-card ${isActive ? "is-active" : ""}`}
-                onMouseEnter={() => setHovered(i)}
-                onMouseLeave={() => setHovered(null)}
-                onClick={() => setPinned(i)}
+        <ol className={`work-list ${active !== null ? "has-active" : ""}`}>
+          {projects.map((p, i) => (
+            <li key={p.title} className={`work-row ${active === i ? "is-active" : ""} ${tapped === i ? "is-tapped" : ""}`}>
+              <span className="work-line" aria-hidden="true" />
+              <a
+                href={`/projects/${i}`}
+                className="work-link"
+                onPointerEnter={(e) => e.pointerType === "mouse" && onEnter(i, e)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
+                onFocus={(e) => onEnter(i, e)}
+                onBlur={() => setActive(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (leaving.current || tapped !== null) return;
+                  if (window.matchMedia("(hover: none)").matches) {
+                    setTapped(i);
+                    setTimeout(() => leave(`/projects/${i}`), 380);
+                  } else {
+                    leave(`/projects/${i}`);
+                  }
+                }}
               >
-                {/* Number — always top-left */}
-                <span className="card-number">{num}</span>
-
-                {/* Image — fixed size, only visible when open */}
-                <div className="card-image">
-                  <img src={project.image} alt={project.title} />
-                </div>
-
-                {/* Footer — always anchored to bottom */}
-                <div className="card-footer">
-                  <div className="card-identity">
-                    <div className="card-icon">
-                      <Icon size={20} strokeWidth={1.5} />
-                    </div>
-                    <h3>{project.title}</h3>
-                  </div>
-                  <div className="card-details">
-                    <p dangerouslySetInnerHTML={{ __html: project.overview[0] }} />
-                    <div className="card-tech">
-                      {project.tech.split("+").map((t) => (
-                        <span key={t}>{t.trim()}</span>
-                      ))}
-                    </div>
-                  </div>
-                  <button
-                    className="view-btn"
-                    onClick={(e) => { e.stopPropagation(); navigate(`/projects/${i}`); }}
-                  >
-                    <span>View project</span>
-                    <span className="view-arrow">
-                      <span className="view-line" />→
-                    </span>
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-          <div className="carousel-nav">
-            <button className="nav-btn" onClick={goPrev} disabled={pinned === null} aria-label="Previous">
-              <ChevronLeft size={18} strokeWidth={1.5} />
-            </button>
-            <span className="nav-count">
-              {pinned !== null
-                ? `${String(pinned + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`
-                : `— / ${String(projects.length).padStart(2, "0")}`}
-            </span>
-            <button className="nav-btn" onClick={goNext} disabled={pinned === null} aria-label="Next">
-              <ChevronRight size={18} strokeWidth={1.5} />
-            </button>
-          </div>
-        </div>
-
+                <span className="work-index">{pad(i + 1)}</span>
+                <h2 className="work-title">
+                  <span className="work-title-inner" data-text={p.title}>{p.title}</span>
+                </h2>
+                <span className="work-meta">
+                  <span>{p.tech}</span>
+                  <span>{p.uiux}</span>
+                </span>
+                <span className="work-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+          <li className="work-row work-row--end" aria-hidden="true">
+            <span className="work-line" />
+          </li>
+        </ol>
       </section>
+
+      {/* floating screenshot that follows the cursor */}
+      <div className={`work-preview ${active !== null ? "is-visible" : ""}`} ref={previewRef} aria-hidden="true">
+        <div className="work-preview-frame">
+          {projects.map((p, i) => (
+            <div key={p.title} className={`work-shot ${active === i ? "is-active" : ""}`}>
+              <span className="work-shot-fallback">{p.title}</span>
+              <img src={p.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="stage-curtain" aria-hidden="true" />
     </main>
   );
 }
