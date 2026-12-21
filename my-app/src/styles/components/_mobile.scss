@@ -160,7 +160,23 @@
     .case-body { flex-direction: column; justify-content: flex-start; gap: 0; }
     .case-info { display: contents; }
     .case-top { order: 1; margin-bottom: 1rem; }
-    .case-browser { order: 2; margin-bottom: 1.5rem; }
+    .case-browser {
+      order: 2;
+      margin-bottom: 1.5rem;
+      // on short screens the screenshot gives up height (cropped from the
+      // bottom) so the text and the tech lines never overlap
+      flex: 0 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .case-screen {
+      aspect-ratio: auto;
+      height: calc((100vw - 88px) * 0.625); // the usual 16:10 at full width
+      flex: 0 1 auto;
+      min-height: 8rem;
+    }
+    .case-top, .case-reader, .case-meta { flex-shrink: 0; }
     .case-reader { order: 3; }
     .case-meta { order: 4; }
     // no bar above the frame: swipe changes pages, a tag on the image says "scroll"
@@ -225,6 +241,9 @@
         padding: 0.6rem 0 0.8rem;
       }
     }
+
+    // body copy fills the same width as the tabs above
+    .case-panel p { max-width: none; }
 
     // the tech lines stay pinned to the bottom
     .case-meta { margin-top: auto; padding-top: 1rem; }

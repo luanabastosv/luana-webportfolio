@@ -1,7 +1,8 @@
 // Resets
 html {
   box-sizing: border-box;
-
+  // the phone browser paints its top/bottom bars with this colour
+  background-color: var(--bkg-color);
 }
 *,
 *:before,

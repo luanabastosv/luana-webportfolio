@@ -11,6 +11,9 @@ export function ThemeProvider({ children }) {
 
   const changeTheme = (newTheme) => {
     document.documentElement.setAttribute("data-theme", newTheme);
+    // keep the phone browser bars in the vibe's background colour
+    const bkg = getComputedStyle(document.documentElement).getPropertyValue("--bkg-color").trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bkg);
     setTheme(newTheme);
   };
 

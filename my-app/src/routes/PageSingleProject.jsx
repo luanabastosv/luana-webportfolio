@@ -274,30 +274,26 @@ function ProjectCase({ index }) {
       const el = sc();
       const x = e.touches[0].clientX, y = e.touches[0].clientY;
       if (!viewingRef.current) {
-        e.preventDefault(); // the page stays put
         if (sy - y > 40 && Math.abs(sy - y) > Math.abs(sx - x)) {
           sy = null;
           actions.current.openViewer();
         }
         return;
       }
-      if (busy.current) { e.preventDefault(); return; }
+      if (busy.current) return;
       // drag down from the very top: close
       if (startTop <= 0 && el.scrollTop <= 0 && y - sy > 80) {
-        e.preventDefault();
         sy = null;
         actions.current.closeViewer();
         return;
       }
       // drag up from the very bottom: next page, or back out after the last
       if (startEnd && el.scrollTop >= maxOf(el) - 1 && sy - y > 80) {
-        e.preventDefault();
         sy = null;
         actions.current.atEnd();
         return;
       }
       if (inside) return; // native scroll inside the site
-      e.preventDefault();
       const dy = ty - y;
       el.scrollTop += dy;
       v = dy / Math.max(1, e.timeStamp - lastT);
@@ -317,7 +313,8 @@ function ProjectCase({ index }) {
 
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    // passive: CSS touch-action keeps the page still, so iOS never waits on JS mid-scroll
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     return () => {
       window.removeEventListener("wheel", onWheel);
