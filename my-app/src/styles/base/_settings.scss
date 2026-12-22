@@ -162,3 +162,36 @@
 
   --blending: screen;
 }
+
+// "Paper": quiet off-white page, near-black ink, one accent used sparingly
+// (the "Lu.", a few highlighted words, active markers). Default vibe.
+[data-theme="paper"] {
+  --accent: #7B2CF0;            /* 5.9:1 on the paper */
+  --bkg-color: #F7F6F3;
+  --dark-color: #151515;
+  --medium-color: #151515;
+  --light-color: #E9E7E1;
+  --white: #ffffff;
+  --ink-soft: #66645F;          /* 5.4:1, secondary text */
+  --bar-bg: #151515;
+  --grid-line: rgba(21, 21, 21, 0.035);
+  --grid-line-major: rgba(21, 21, 21, 0.065);
+
+  --color-bg1: #F7F6F3;
+  --color-bg2: #F7F6F3;
+  --bg-gradient: linear-gradient(#F7F6F3, #F7F6F3);
+  --bg-gradient-size: 100% 100%;
+  --orb-opacity: 0;
+  --photo-tint: #E9E7E1;
+
+  --color1: 123, 44, 240;
+  --color2: 21, 21, 21;
+  --color3: 233, 231, 225;
+  --color4: 200, 198, 192;
+  --color5: 247, 246, 243;
+  --color6: 180, 178, 172;
+  --color7: 233, 231, 225;
+  --color-interactive: 123, 44, 240;
+
+  --blending: multiply;
+}

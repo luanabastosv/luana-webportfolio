@@ -2,7 +2,7 @@ import { createContext, useContext, useState } from "react";
 
 // Default vibe ("Coding"). index.html sets the same data-theme on <html>
 // so the first paint already uses it.
-const DEFAULT_THEME = "designing";
+const DEFAULT_THEME = "paper";
 
 const ThemeContext = createContext();
 

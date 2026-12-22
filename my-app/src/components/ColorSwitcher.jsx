@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useTheme } from "../context/ThemeContext";
 
 const themes = [
+  { name: "Minimal", key: "paper",             color: "#151515" },
   { name: "Coding",  key: "designing",         color: "#8228F0" },
   { name: "Design",  key: "strawberry-fields", color: "#6B3CFF" },
   { name: "Surfing", key: "surfing-sky",  color: "#0259DD" },

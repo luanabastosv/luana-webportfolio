@@ -1,0 +1,55 @@
+// ── Paper vibe: white, sober, colour only in a few chosen spots ──
+// The accent (--accent) appears in: the "Lu.", the highlighted words,
+// the blinking cursor, active markers and arrows. Everything else is ink.
+[data-theme="paper"] {
+  // no floating colour blobs: a flat page with the faint grid
+  .gradient-bg .gradients-container,
+  .gradient-bg .interactive,
+  .page-home .home-orb { display: none; }
+
+  // top bar: same paper as the page, a hairline underneath
+  .top-bar {
+    background: var(--bkg-color);
+    border-bottom: 1px solid rgba(21, 21, 21, 0.08);
+    p {
+      color: var(--ink-soft);
+      strong { color: var(--dark-color); }
+      &::after { color: var(--accent); }
+    }
+  }
+
+  .cursor-dot { background: var(--accent); }
+  .cursor-ring { border-color: var(--accent); }
+
+  // home
+  .page-home {
+    .hero-title strong { color: var(--accent); }
+    .hero-rule { background: rgba(21, 21, 21, 0.14); }
+    .hero-bottom p { color: var(--ink-soft); strong { color: var(--accent); font-weight: 600; } }
+  }
+  .status-line .now-playing .np-track { color: var(--dark-color); }
+  .color-switcher .theme-dot { box-shadow: 0 0 0 1px rgba(21, 21, 21, 0.25); }
+
+  // secondary text steps back
+  .stage-head .stage-back, .stage-head .stage-sep { color: var(--ink-soft); }
+
+  // explore
+  .page-explore .panel-arrow { color: var(--accent); }
+
+  // projects list
+  .page-work .work-arrow { color: var(--accent); }
+
+  // case page: screenshots in their real colours, accent on active tab + bold words
+  .page-case {
+    .case-screen::after { opacity: 0; }
+    .case-tabs button::after { background: var(--accent); }
+    .case-panel p strong { color: var(--accent); }
+  }
+  .viewer-tint { display: none; }
+
+  // experience editor
+  .page-xp {
+    .xp-file::before { background: var(--accent); }
+    .xp-title .xp-md { color: var(--accent); opacity: 1; }
+  }
+}
