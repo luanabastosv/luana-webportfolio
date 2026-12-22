@@ -132,7 +132,7 @@ function PageHome() {
             </div>
 
             {/* phones: the job title, since the bottom block is hidden there */}
-            <p className="hero-role">Front-end dev <span aria-hidden="true">·</span> UI/UX designer</p>
+            <p className="hero-role">Product designer <span aria-hidden="true">·</span> front-end</p>
 
             {scrollHint}
           </div>
@@ -143,7 +143,7 @@ function PageHome() {
 
           <div className="hero-bottom">
             <div className="hero-bottom-left">
-              <p>Front-End Developer &amp;<br />UI/UX Designer.</p>
+              <p>Product Designer<br />with a front-end background.</p>
             </div>
             <div className="hero-bottom-right">
               <p dangerouslySetInnerHTML={{ __html: home.description[0] }} />

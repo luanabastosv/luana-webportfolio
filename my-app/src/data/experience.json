@@ -4,6 +4,7 @@
       "slug": "resolvvi",
       "role": "Product Designer",
       "company": "Resolvvi",
+      "country": "br",
       "url": "https://resolvvi.com",
       "summary": "Product design for a legal tech platform that buys and resolves consumer claims and works with judicial credit. I run discovery, frame the problems and turn them into prototypes the team can build on.",
       "focus": [
@@ -20,6 +21,7 @@
       "slug": "splurge",
       "role": "Web Dev Lead",
       "company": "Splurge Media",
+      "country": "us",
       "url": "",
       "summary": "Lead web developer at a digital agency, responsible for 15+ client websites, each on its own platform. Implementation, custom code, widgets and integrations all run through me.",
       "focus": [
@@ -40,6 +42,7 @@
       "slug": "exitus",
       "role": "Front-End & UI/UX Designer",
       "company": "Colégio Christus · Exitus EdTech",
+      "country": "br",
       "url": "",
       "summary": "Bridge between product vision and implementation in an educational system used by several schools, making it clearer and easier to use for students and teachers.",
       "projects": [
@@ -76,6 +79,7 @@
       "slug": "freelance",
       "role": "Web Developer",
       "company": "Freelance",
+      "country": "world",
       "url": "",
       "summary": "Websites for studios, brands and stores, from custom WordPress themes with GSAP animations to React landing pages built on a client's design system.",
       "focus": [
@@ -111,6 +115,7 @@
       "education": true,
       "role": "Front-End Web Development",
       "company": "BCIT · British Columbia Institute of Technology",
+      "country": "ca",
       "url": "",
       "summary": "Front-end web development program in Canada, focused on JavaScript, React and WordPress, building real projects from design to deploy.",
       "stack": [

@@ -16,6 +16,58 @@ const Pills = ({ items }) => (
   </ul>
 );
 
+// Tiny round flags: where each role is based (helps for roles abroad)
+const COUNTRIES = {
+  br: "Brazil",
+  us: "United States",
+  ca: "Canada",
+  world: "Worldwide",
+};
+
+const FLAG_SHAPES = {
+  br: (
+    <>
+      <rect width="16" height="16" fill="#009C3B" />
+      <path d="M1.6 8 8 3.4 14.4 8 8 12.6Z" fill="#FFDF00" />
+      <circle cx="8" cy="8" r="3" fill="#002776" />
+    </>
+  ),
+  us: (
+    <>
+      <rect width="16" height="16" fill="#fff" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <rect key={i} y={i * 2.3} width="16" height="1.15" fill="#B22234" />
+      ))}
+      <rect width="7.5" height="8.05" fill="#3C3B6E" />
+    </>
+  ),
+  // Canada: just the white maple leaf on red, reads better this small
+  ca: (
+    <>
+      <rect width="16" height="16" fill="#D52B1E" />
+      <path d="M8 2 8.9 3.8 9.9 3.3 9.6 6.3 10.8 5.2 11.2 6.1 13 5.7 12.4 7.6 13.2 8 10.2 10.4 10.5 11.4 8.3 11.1 8.3 14 7.7 14 7.7 11.1 5.5 11.4 5.8 10.4 2.8 8 3.6 7.6 3 5.7 4.8 6.1 5.2 5.2 6.4 6.3 6.1 3.3 7.1 3.8Z" fill="#fff" />
+    </>
+  ),
+  world: (
+    <>
+      <rect width="16" height="16" fill="var(--bkg-color)" />
+      <g fill="none" stroke="currentColor" strokeWidth="1">
+        <circle cx="8" cy="8" r="6.5" />
+        <ellipse cx="8" cy="8" rx="2.8" ry="6.5" />
+        <path d="M1.5 8h13M2.6 4.6h10.8M2.6 11.4h10.8" />
+      </g>
+    </>
+  ),
+};
+
+const Flag = ({ code }) => (
+  <svg className="xp-flag" viewBox="0 0 16 16" role="img" aria-label={COUNTRIES[code]}>
+    <title>{COUNTRIES[code]}</title>
+    <clipPath id={`xp-flag-${code}`}><circle cx="8" cy="8" r="8" /></clipPath>
+    <g clipPath={`url(#xp-flag-${code})`}>{FLAG_SHAPES[code]}</g>
+  </svg>
+);
+
 // My Experience as a code editor: files on the left (one per role, no
 // dates), the open file on the right. Everything on one screen.
 function PageMyExperience() {
@@ -93,6 +145,7 @@ function PageMyExperience() {
         >
           <span className="xp-file-icon" aria-hidden="true">#</span>
           <span className="xp-file-name">{x.slug}<span className="xp-file-ext">.md</span></span>
+          {x.country && <Flag code={x.country} />}
         </button>
       </li>
     );
@@ -125,7 +178,7 @@ function PageMyExperience() {
           {/* open file */}
           <div className="xp-pane">
             <div className="xp-tabbar">
-              <span className="xp-tab">{fileName(item)}</span>
+              <span className="xp-tab">{fileName(item)}{item.country && <Flag code={item.country} />}</span>
               <span className="xp-path">~/luana/{item.education ? "education" : "experience"}/{fileName(item)}</span>
             </div>
 
@@ -141,6 +194,14 @@ function PageMyExperience() {
                   <a href={item.url} target="_blank" rel="noreferrer">{item.company} ↗</a>
                 ) : item.company}
               </p>
+
+              {item.country && (
+                <p className="xp-line xp-location">
+                  <span className="xp-key">based:</span>
+                  <Flag code={item.country} />
+                  <span>{COUNTRIES[item.country]}</span>
+                </p>
+              )}
 
               <p className="xp-line xp-summary">
                 <span className="xp-md" aria-hidden="true">&gt;</span>

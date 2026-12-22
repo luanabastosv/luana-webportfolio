@@ -21,7 +21,7 @@ const paths = [
     to: "/projects",
     index: "02",
     title: ["My", "Projects"],
-    desc: "Selected work in front-end and UI/UX.",
+    desc: "Product design and front-end work.",
     tag: "./projects",
   },
   {
@@ -29,7 +29,7 @@ const paths = [
     to: "/about",
     index: "03",
     title: ["Get to", "know me"],
-    desc: "The person behind the code.",
+    desc: "The person behind the work.",
     tag: "./about",
   },
 ];

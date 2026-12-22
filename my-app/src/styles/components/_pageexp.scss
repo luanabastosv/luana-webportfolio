@@ -345,6 +345,27 @@
     span:last-child { margin-left: auto; }
   }
 
+  // ── country flags: tiny round badges, like a file status dot ──
+  .xp-flag {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--dark-color) 18%, transparent);
+    color: var(--dark-color);
+  }
+  .xp-file .xp-flag { margin-left: auto; }
+  .xp-tab .xp-flag { margin-left: 0.6rem; }
+  .xp-location {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    .xp-flag { width: 12px; height: 12px; }
+  }
+
   // ── phones: files become a row of tabs on top ──
   @media (max-width: 849px) {
     .xp-editor {
@@ -371,6 +392,15 @@
     .xp-tree ul:last-of-type { flex: 1 1 0; }
     .xp-tree li { flex: 1 1 0; min-width: 0; display: flex; }
     .xp-file-icon, .xp-file-ext { display: none; }
+    // flag sits in the tab's top-right corner, like a badge
+    .xp-file .xp-flag {
+      position: absolute;
+      top: 5px;
+      right: 4px;
+      width: 11px;
+      height: 11px;
+      margin: 0;
+    }
     .xp-file {
       width: 100%;
       min-height: 44px;
@@ -394,6 +424,8 @@
     .xp-title { font-size: clamp(1.7rem, 7.6vw, 2.3rem); }
     .xp-summary, .xp-subpanel p { font-size: 0.75rem; line-height: 1.7; }
     .xp-key { min-width: 0; width: 100%; font-size: 0.6875rem; }
+    .xp-location .xp-key { width: auto; }
+    .xp-location { font-size: 0.6875rem; }
     .xp-field { gap: 0.5rem; }
     .xp-subtabs button { min-height: 36px; }
   }
