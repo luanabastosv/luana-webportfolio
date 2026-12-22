@@ -7,7 +7,6 @@ import PageHome from "../routes/PageHome";
 import PageAbout from "../routes/PageAbout";
 import PageProjects from "../routes/PageProjects";
 import PageSingleProject from "../routes/PageSingleProject";
-import PageProposals from "../routes/PageProposals";
 import PageExplore from "../routes/PageExplore";
 import PageExperience from "../routes/PageExperience";
 import PageMyExperience from "../routes/PageMyExperience";
@@ -63,7 +62,6 @@ function AppContent() {
               element={<PageExperience tag="[ 03 ] ./about" title="Get to know me" status="Page in progress" />}
             />
             <Route path="/projects" element={<PageProjects />} />
-            <Route path="/propostas/:id" element={<PageProposals />} />
             <Route path="/projects/:id" element={<PageSingleProject />} />
           </Routes>
         </div>
