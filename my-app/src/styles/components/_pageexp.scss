@@ -7,6 +7,9 @@
   .xp-editor {
     flex: 1;
     min-height: 0;
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
     display: grid;
     grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
     border: 1px solid var(--xp-line);
@@ -81,10 +84,44 @@
 
   // ── open file ──
   .xp-pane {
+    position: relative;
     min-width: 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
+  }
+
+  // small cue at the bottom of a long file; hides once you reach the end
+  .xp-more {
+    position: absolute;
+    left: 50%;
+    bottom: 3.2rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 32px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--xp-line);
+    border-radius: 999px;
+    background: var(--bkg-color);
+    color: var(--dark-color);
+    font-family: var(--mono-font);
+    font-size: 0.625rem;
+    letter-spacing: var(--ui-tracking);
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    span { display: inline-block; animation: xp-more-bob 1.8s ease-in-out infinite; }
+    @media (hover: hover) { &:hover { border-color: var(--dark-color); } }
+  }
+  .xp-pane[data-below="true"] .xp-more {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
   }
 
   .xp-tabbar {
@@ -125,16 +162,27 @@
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    max-width: 52rem;
     padding: 1.5rem 2rem 1.5rem 4.5rem;
     counter-reset: xp;
-    // long files (Exitus) scroll inside the editor; short ones stay centred
+    // every file starts at the same spot (top), so titles and fields never jump.
+    // Long files (Exitus) scroll inside, with no scrollbar: the edges fade instead
+    padding-top: 2.5rem;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--dark-color) 35%, transparent) transparent;
-    > :first-child { margin-top: auto; }
-    > :last-child { margin-bottom: auto; }
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    --fade-top: 0px;
+    --fade-bottom: 0px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+    > * { flex-shrink: 0; }
+  }
+  .xp-pane[data-above="true"] .xp-doc { --fade-top: 3rem; }
+  .xp-pane[data-below="true"] .xp-doc { --fade-bottom: 6rem; }
+
+  @keyframes xp-more-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(2px); }
   }
 
   // projects inside one role, listed one after the other
@@ -152,7 +200,7 @@
       line-height: 1.8;
       text-transform: none;
       opacity: 0.9;
-      max-width: 60ch;
+      max-width: 68ch;
     }
   }
   .xp-project-name {
@@ -185,7 +233,7 @@
       opacity: 0.35;
     }
   }
-  .xp-title::before { top: 0.9em; }
+  .xp-title::before { top: auto; bottom: 0.15em; }
 
   .xp-md { opacity: 0.45; margin-right: 0.6rem; font-family: var(--mono-font); }
 
@@ -200,10 +248,19 @@
     text-transform: none;
     color: inherit;
 
-    .xp-md { font-size: 0.45em; letter-spacing: 0; align-self: center; }
+    // "#" lines up with the first line of the title
+    .xp-title-row { display: flex; align-items: baseline; }
+    .xp-md { font-size: 0.45em; letter-spacing: 0; }
   }
+  // titles are short and kept on one line, so whatever comes after
+  // starts at the same height in every file
+  .xp-title { white-space: nowrap; }
 
+  .xp-company-short { display: none; }
   .xp-company {
+    // fixed line box, so a link (with its arrow icon) doesn't nudge the next lines
+    line-height: 1.6;
+    a, span { line-height: inherit; }
     font-size: var(--font-ui);
     letter-spacing: var(--ui-tracking);
     text-transform: uppercase;
@@ -228,7 +285,7 @@
     font-size: 0.8125rem;
     line-height: 1.8;
     text-transform: none;
-    > span:last-child { opacity: 0.9; max-width: 60ch; }
+    > span:last-child { opacity: 0.9; max-width: 68ch; }
   }
 
   .xp-field {
@@ -329,7 +386,7 @@
       line-height: 1.8;
       text-transform: none;
       opacity: 0.9;
-      max-width: 60ch;
+      max-width: 68ch;
     }
   }
 
@@ -364,6 +421,7 @@
     font-size: 0.75rem;
     letter-spacing: 0.5px;
     .xp-flag { width: 12px; height: 12px; }
+    .xp-mode { opacity: 0.55; white-space: nowrap; }
   }
 
   // ── phones: files become a row of tabs on top ──
@@ -372,6 +430,7 @@
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto minmax(0, 1fr);
       margin-inline: -0.25rem;
+      width: auto;
     }
     .xp-tree {
       flex-direction: row;
@@ -419,9 +478,16 @@
       > :first-child { margin-top: 0; }
       padding: 1.4rem 1.1rem;
     }
+    .xp-more {
+      bottom: 1rem;
+      min-height: 40px;
+      padding: 0 1.1rem;
+    }
     .xp-line::before { display: none; }
     .xp-project p { font-size: 0.75rem; line-height: 1.7; }
     .xp-title { font-size: clamp(1.7rem, 7.6vw, 2.3rem); }
+    .xp-company-full { display: none; }
+    .xp-company-short { display: inline; }
     .xp-summary, .xp-subpanel p { font-size: 0.75rem; line-height: 1.7; }
     .xp-key { min-width: 0; width: 100%; font-size: 0.6875rem; }
     .xp-location .xp-key { width: auto; }

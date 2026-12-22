@@ -16,7 +16,7 @@ html.is-stage body {
     display: flex;
     padding: 1.5rem 1.25rem 5.5rem; // bottom room for the mobile FAB
 
-    @include mq(1050px) {
+    @include mq(850px) {
       padding: 1.5rem 2rem 2rem;
     }
   }

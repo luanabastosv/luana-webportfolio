@@ -191,7 +191,7 @@ nav {
 /* DESKTOP NAV                                   */
 /* --------------------------------------------- */
 
-@include mq(1050px) {
+@include mq(850px) {
   .mobile-nav-wrapper {
     display: none !important;
   }
@@ -233,8 +233,12 @@ nav {
       }
     }
 
+    /* status line takes the room left; it shrinks (the track name truncates) */
+    .left-sec { flex: 1 1 auto; min-width: 0; margin-right: 2rem; }
+
     /* Right section — holds switcher + hamburger */
     .right-sec {
+      flex-shrink: 0;
       position: relative;
       display: flex;
       align-items: center;

@@ -34,7 +34,7 @@ function StatusLine() {
           />
         </svg>
       </Link>
-      <span aria-hidden="true">portfolio // 2026</span>
+      <span className="sl-portfolio" aria-hidden="true">portfolio // 2026</span>
       <span aria-hidden="true">FOR {time}</span>
       <NowPlaying />
     </div>

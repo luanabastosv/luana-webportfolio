@@ -11,8 +11,17 @@ gsap.registerPlugin(ScrambleTextPlugin);
 const SCRAMBLE = "01<>/{}#_";
 const pad = (n) => String(n).padStart(2, "0");
 
-// Project index: one big row per project, a screenshot preview follows the
-// cursor on hover. Fits one screen; the case study opens on click.
+// the preview uses the same first capture as the project page (not the old
+// pre-tinted prints), so it takes the same theme tone there
+const shotOf = (p) => (p.images?.length ? p.images[0] : p.image);
+const srcSetOf = (src) => {
+  if (!src.includes("/projects/")) return undefined;
+  const base = src.replace(/\.(jpe?g|png|webp)$/, "");
+  return `${base}.webp 1200w, ${base}@2x.webp 2400w`;
+};
+
+// Project index: one big row per project; on hover a screenshot preview
+// appears on that row's line, at a different spot for each row. Fits one screen; the case study opens on click.
 function PageProjects() {
   const navigate = useNavigate();
   const { projects } = data;
@@ -35,21 +44,8 @@ function PageProjects() {
         .from(".work-row .work-index, .work-row .work-meta, .work-row .work-arrow",
           { opacity: 0, stagger: 0.02, duration: 0.6 }, "<0.2");
 
-      // preview follows the pointer (desktop only)
-      const preview = previewRef.current;
-      gsap.set(preview, { xPercent: -50, yPercent: -50 });
-      const xTo = gsap.quickTo(preview, "x", { duration: 0.6, ease: "power3.out" });
-      const yTo = gsap.quickTo(preview, "y", { duration: 0.6, ease: "power3.out" });
-      const rTo = gsap.quickTo(preview, "rotation", { duration: 0.8, ease: "power3.out" });
-      let lastX = 0;
-      const onMove = (e) => {
-        xTo(e.clientX);
-        yTo(e.clientY);
-        rTo(gsap.utils.clamp(-8, 8, (e.clientX - lastX) * 0.4)); // tilt with speed
-        lastX = e.clientX;
-      };
-      window.addEventListener("mousemove", onMove);
-      return () => window.removeEventListener("mousemove", onMove);
+      // preview starts centred on itself; onEnter places it per row
+      gsap.set(previewRef.current, { xPercent: -50, yPercent: -50 });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -75,8 +71,31 @@ function PageProjects() {
   // up: back to the chooser · down: next section
   useStageScroll({ onUp: () => leave("/explore"), onDown: () => leave("/about") });
 
+  // the preview sits on the hovered row's line, at a spot that changes from
+  // row to row (alternating sides), clear of the title; it glides between them
+  const placePreview = (i, link) => {
+    const preview = previewRef.current;
+    if (!preview || !link) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const w = preview.offsetWidth;
+    const h = preview.offsetHeight;
+    const row = link.getBoundingClientRect();
+    const title = link.querySelector(".work-title-inner").getBoundingClientRect();
+    const spots = [0.62, 0.8, 0.54, 0.74, 0.66];
+    const margin = 32;
+    let x = vw * spots[i % spots.length];
+    x = Math.max(x, title.right + 40 + w / 2);          // never over the title
+    x = Math.min(x, vw - margin - w / 2);               // stay on screen
+    const y = gsap.utils.clamp(h / 2 + margin, vh - h / 2 - margin, row.top + row.height / 2);
+    const first = preview.dataset.placed !== "true";
+    gsap.to(preview, { x, y, duration: first ? 0 : 0.6, ease: "power3.out", overwrite: true });
+    preview.dataset.placed = "true";
+  };
+
   const onEnter = (i, e) => {
     setActive(i);
+    placePreview(i, e.currentTarget);
     const title = e.currentTarget.querySelector(".work-title-inner");
     gsap.to(title, {
       duration: 0.6,
@@ -139,13 +158,13 @@ function PageProjects() {
         </ol>
       </section>
 
-      {/* floating screenshot that follows the cursor */}
+      {/* screenshot preview, placed on the hovered row */}
       <div className={`work-preview ${active !== null ? "is-visible" : ""}`} ref={previewRef} aria-hidden="true">
         <div className="work-preview-frame">
           {projects.map((p, i) => (
             <div key={p.title} className={`work-shot ${active === i ? "is-active" : ""}`}>
               <span className="work-shot-fallback">{p.title}</span>
-              <img src={p.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              <img src={shotOf(p)} srcSet={srcSetOf(shotOf(p))} sizes="420px" alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />
             </div>
           ))}
         </div>

@@ -5,6 +5,7 @@
       "role": "Product Designer",
       "company": "Resolvvi",
       "country": "br",
+      "workMode": "remote",
       "url": "https://resolvvi.com",
       "summary": "Product design for a legal tech platform that buys and resolves consumer claims and works with judicial credit. I run discovery, frame the problems and turn them into prototypes the team can build on.",
       "focus": [
@@ -21,9 +22,10 @@
       "slug": "splurge",
       "role": "Web Dev Lead",
       "company": "Splurge Media",
+      "url": "https://www.splurgemedia.com/",
       "country": "us",
-      "url": "",
-      "summary": "Lead web developer at a digital agency, responsible for 15+ client websites, each on its own platform. Implementation, custom code, widgets and integrations all run through me.",
+      "workMode": "remote",
+      "summary": "Lead web developer at a full-service digital marketing agency in New Jersey. I lead web development for 15+ clients, from local businesses to nonprofits and e-commerce brands, each on its own platform: implementation, custom code, widgets and integrations.",
       "focus": [
         "15+ clients",
         "Implementation",
@@ -40,10 +42,11 @@
     },
     {
       "slug": "exitus",
-      "role": "Front-End & UI/UX Designer",
+      "role": "Front-End Web Dev",
       "company": "Colégio Christus · Exitus EdTech",
+      "url": "https://exituseduc.com.br/",
       "country": "br",
-      "url": "",
+      "workMode": "on-site",
       "summary": "Bridge between product vision and implementation in an educational system used by several schools, making it clearer and easier to use for students and teachers.",
       "projects": [
         {
@@ -80,6 +83,7 @@
       "role": "Web Developer",
       "company": "Freelance",
       "country": "world",
+      "workMode": "remote",
       "url": "",
       "summary": "Websites for studios, brands and stores, from custom WordPress themes with GSAP animations to React landing pages built on a client's design system.",
       "focus": [
@@ -113,10 +117,12 @@
     {
       "slug": "bcit",
       "education": true,
-      "role": "Front-End Web Development",
+      "role": "Front-End Web Dev",
       "company": "BCIT · British Columbia Institute of Technology",
+      "url": "https://www.bcit.ca/",
+      "companyShort": "BCIT · Canada",
       "country": "ca",
-      "url": "",
+      "workMode": "on-site",
       "summary": "Front-end web development program in Canada, focused on JavaScript, React and WordPress, building real projects from design to deploy.",
       "stack": [
         "HTML",

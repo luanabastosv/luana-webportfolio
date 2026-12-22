@@ -23,22 +23,27 @@
   "projects": [
     {
       "title": "Web Portfolio",
-      "tech": "React + SAAS + API's",
+      "tech": "React + Vite + GSAP",
       "uiux": "Figma + Adobe Illustrator",
-      "image": "/assets/images/print-portfolio.png",
+      "image": "/assets/images/projects/portfolio-1.jpg",
       "images": [
-        "/assets/images/print-portfolio.png"
+        "/assets/images/projects/portfolio-1.jpg",
+        "/assets/images/projects/portfolio-2.jpg",
+        "/assets/images/projects/portfolio-3.jpg",
+        "/assets/images/projects/portfolio-4.jpg",
+        "/assets/images/projects/portfolio-5.jpg"
       ],
       "link": "https://lubastos.com/",
       "overview": [
-        "This portfolio was engineered with <strong>React</strong>, structured to deliver a performant and scalable interface showcasing my work and technical capabilities.",
-        "The entire layout and user flow were first planned in <strong>Figma</strong> and refined in <strong>Adobe Illustrator</strong>, ensuring consistent visual guidelines and a clear component hierarchy. Styling was implemented using SAAS to maintain modularity and maintainable architecture.",
-        "The project focuses on <strong>efficient component composition, optimized rendering, and integration with external data sources</strong>, resulting in a responsive and easily extensible codebase."
+        "My portfolio, rebuilt as a <strong>show site</strong>: every page is one full screen with no page scroll, so each step shows one thing at a time. Built with <strong>React</strong> and <strong>Vite</strong>, animated with <strong>GSAP</strong> and deployed on <strong>Vercel</strong>.",
+        "I designed the flow as a short path: hello, choose where to start, then experience, projects or about. You move by scroll, swipe or arrow keys. My experience reads like a <strong>code editor</strong>, one file per role, with where and how each team worked.",
+        "<strong>Low cognitive load and consistency</strong>: a quiet default theme where colour marks only key words, five vibes built on CSS variables, tap-first mobile layouts and a live <strong>Spotify</strong> widget through a serverless API."
       ],
       "learned": [
-        "React Process",
-        "Spotify API",
-        "CSS and SVG Animations"
+        "Motion with GSAP",
+        "Theming with CSS variables",
+        "Serverless APIs",
+        "Touch-first mobile UX"
       ]
     },
     {

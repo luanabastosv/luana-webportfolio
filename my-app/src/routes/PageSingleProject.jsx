@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import gsap from "gsap";
 import StageHeader from "../components/StageHeader";
+import ExternalIcon from "../components/ExternalIcon";
 import data from "../data/website-content.json";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -533,7 +534,7 @@ function ProjectCase({ index }) {
             ) : <span />}
             {project.link && (
               <a className="viewer-url" href={project.link} target="_blank" rel="noopener noreferrer" tabIndex={viewing ? 0 : -1}>
-                <span className="url-text">{hostOf(project.link)}</span> <span aria-hidden="true">↗</span>
+                <span className="url-text">{hostOf(project.link)}</span> <ExternalIcon />
               </a>
             )}
             <button type="button" className="viewer-close" onClick={() => closeViewer()} aria-label="Close" tabIndex={viewing ? 0 : -1}>

@@ -5,6 +5,7 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import StageHeader from "../components/StageHeader";
 import useStageScroll from "../hooks/useStageScroll";
 import data from "../data/experience.json";
+import ExternalIcon from "../components/ExternalIcon";
 
 gsap.registerPlugin(ScrambleTextPlugin);
 
@@ -83,6 +84,31 @@ function PageMyExperience() {
   const [open, setOpen] = useState(0);
 
   const item = items[open];
+  const paneRef = useRef(null);
+
+  // long files scroll inside the editor: mark the pane when there is more
+  // above / below, so the edges fade and a small "more" cue shows
+  const updateScroll = () => {
+    const doc = docRef.current;
+    const pane = paneRef.current;
+    if (!doc || !pane) return;
+    const max = doc.scrollHeight - doc.clientHeight;
+    pane.dataset.above = doc.scrollTop > 4 ? "true" : "false";
+    pane.dataset.below = max - doc.scrollTop > 4 ? "true" : "false";
+  };
+
+  useLayoutEffect(() => {
+    const doc = docRef.current;
+    if (doc) doc.scrollTop = 0;
+    updateScroll();
+    window.addEventListener("resize", updateScroll);
+    return () => window.removeEventListener("resize", updateScroll);
+  }, [open]);
+
+  const scrollMore = () => {
+    const doc = docRef.current;
+    if (doc) doc.scrollBy({ top: doc.clientHeight * 0.7, behavior: "smooth" });
+  };
 
   // entrance
   useEffect(() => {
@@ -176,23 +202,34 @@ function PageMyExperience() {
           </div>
 
           {/* open file */}
-          <div className="xp-pane">
+          <div className="xp-pane" ref={paneRef}>
             <div className="xp-tabbar">
               <span className="xp-tab">{fileName(item)}{item.country && <Flag code={item.country} />}</span>
               <span className="xp-path">~/luana/{item.education ? "education" : "experience"}/{fileName(item)}</span>
             </div>
 
-            <article className="xp-doc" ref={docRef} key={item.slug} data-stage-scroll>
+            <article className="xp-doc" ref={docRef} key={item.slug} data-stage-scroll onScroll={updateScroll}>
               <h2 className="xp-line xp-title">
-                <span className="xp-md" aria-hidden="true">#</span>
-                <span className="xp-title-text" data-text={item.role}>{item.role}</span>
+                <span className="xp-title-row">
+                  <span className="xp-md" aria-hidden="true">#</span>
+                  <span className="xp-title-text" data-text={item.role}>{item.role}</span>
+                </span>
               </h2>
 
               <p className="xp-line xp-company">
                 <span className="xp-md" aria-hidden="true">@</span>
-                {item.url ? (
-                  <a href={item.url} target="_blank" rel="noreferrer">{item.company} ↗</a>
-                ) : item.company}
+                {(() => {
+                  // phones show a shorter company name when there is one
+                  const name = item.companyShort ? (
+                    <>
+                      <span className="xp-company-full">{item.company}</span>
+                      <span className="xp-company-short">{item.companyShort}</span>
+                    </>
+                  ) : item.company;
+                  return item.url
+                    ? <a href={item.url} target="_blank" rel="noreferrer">{name} <ExternalIcon /></a>
+                    : name;
+                })()}
               </p>
 
               {item.country && (
@@ -200,6 +237,7 @@ function PageMyExperience() {
                   <span className="xp-key">based:</span>
                   <Flag code={item.country} />
                   <span>{COUNTRIES[item.country]}</span>
+                  {item.workMode && <span className="xp-mode">· {item.workMode}</span>}
                 </p>
               )}
 
@@ -241,7 +279,7 @@ function PageMyExperience() {
                         {l.to ? (
                           <a href={l.to} onClick={(e) => { e.preventDefault(); leave(l.to); }}>{l.label} →</a>
                         ) : (
-                          <a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
+                          <a href={l.href} target="_blank" rel="noreferrer">{l.label} <ExternalIcon /></a>
                         )}
                       </li>
                     ))}
@@ -249,6 +287,10 @@ function PageMyExperience() {
                 </div>
               )}
             </article>
+
+            <button className="xp-more" onClick={scrollMore} aria-label="Scroll down for more" tabIndex={-1}>
+              more <span aria-hidden="true">↓</span>
+            </button>
 
             <div className="xp-status" aria-hidden="true">
               <span>● main</span>

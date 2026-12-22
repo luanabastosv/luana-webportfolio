@@ -46,6 +46,7 @@
     .case-panel p strong { color: var(--accent); }
   }
   .viewer-tint { display: none; }
+  .work-preview .work-shot::after { opacity: 0; }
 
   // experience editor
   .page-xp {

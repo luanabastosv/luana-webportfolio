@@ -29,3 +29,12 @@ a, li {
     font-family: var(--body-font);
     list-style: none;
 }
+
+// line "opens in a new tab" arrow, sized to the text around it
+.ext-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  flex-shrink: 0;
+}

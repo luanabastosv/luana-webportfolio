@@ -90,3 +90,15 @@
   0%, 100% { transform: scaleY(0.3); }
   50%      { transform: scaleY(1); }
 }
+
+// small laptops / tablets landscape: keep the bar on one line
+@media (min-width: 850px) and (max-width: 1199px) {
+  .status-line {
+    flex-wrap: nowrap;
+    gap: 0.4rem 1.5rem;
+    .sl-portfolio { display: none; }
+    flex: 1 1 auto;
+    .now-playing { max-width: 100%; flex: 0 1 auto; }
+  }
+}
+.color-switcher .label-full { white-space: nowrap; }
