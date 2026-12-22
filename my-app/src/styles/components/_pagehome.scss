@@ -120,7 +120,7 @@ html.is-stage body {
       margin: -0.08em -0.06em -0.22em;
     }
 
-    .title-a, .title-b { display: inline-block; will-change: transform; }
+    .title-a, .title-b, .title-c { display: inline-block; will-change: transform; }
 
     strong {
       display: inline-block;
@@ -350,6 +350,7 @@ html.is-stage body {
       // takes the vibe's hue from the circle's background (duotone that follows the theme)
       mix-blend-mode: luminosity;
     }
+
   }
 }
 

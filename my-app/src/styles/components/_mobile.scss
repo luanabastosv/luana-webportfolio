@@ -74,10 +74,21 @@
 
     .hero-title { font-size: clamp(2.6rem, 11.5vw, 3.4rem); }
 
-    .hero-photo {
-      --size: 64px;
-      right: calc(var(--size) * -0.15);
-      top: calc(var(--size) * -1.05);
+    // photo stacks above the title, centred and a bit bigger
+    // (.is-centered matches the specificity of the desktop rule)
+    &.is-centered .hero-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    &.is-centered .hero-photo {
+      --size: 112px;
+      position: relative;
+      right: auto;
+      top: auto;
+      order: -1;
+      flex-shrink: 0;
     }
 
     .hero-hint {
@@ -377,7 +388,6 @@
     &:active { transform: scale(0.9); opacity: 0.8; }
   }
 
-  .hero-photo { cursor: pointer; touch-action: manipulation; }
 
   // explore: pressing a panel fills it, like the hover on desktop
   .explore-panel {

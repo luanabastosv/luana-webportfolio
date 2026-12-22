@@ -22,21 +22,23 @@ function PageHome() {
       charsRef.current = split.chars;
 
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      // "hey," slides in from the left, then "call me lu." from the right
+      // three entrances: "hey," from the left, "call me" from the right,
+      // and the accent "Lu." rises from below a beat later
       const vw = window.innerWidth;
+      const vh = window.innerHeight;
       tl.from(".title-a", { x: -vw * 0.35, opacity: 0, duration: 1.3 })
         .from(".title-a .char", { opacity: 0, stagger: 0.05, duration: 0.6, ease: "power2.out" }, "<")
-        .from(".title-b", { x: vw * 0.35, opacity: 0, duration: 1.3 }, "-=0.6")
+        .from(".title-b", { x: vw * 0.35, opacity: 0, duration: 1.3 }, "-=0.75")
         .from(".title-b .char", { opacity: 0, stagger: { each: 0.035, from: "end" }, duration: 0.6, ease: "power2.out" }, "<")
+        .from(".title-c", { y: vh * 0.35, opacity: 0, duration: 1.2 }, "-=0.55")
+        .from(".title-c .char", { yPercent: 110, stagger: 0.06, duration: 0.8 }, "<0.15")
         .from(".hero-rule", { scaleX: 0, transformOrigin: "left", duration: 1.2, ease: "expo.inOut" }, "-=0.9")
         .from(".hero-bottom > *", { opacity: 0, y: 16, stagger: 0.08, duration: 0.8 }, "-=0.6")
         .from(".hero-role", { opacity: 0, y: 8, duration: 0.8 }, "-=0.6")
         .from(".hero-hint", { opacity: 0, y: -10, duration: 0.8 }, "-=0.5");
 
-      // the photo pops in once the title has landed
-      tl.from(".hero-photo", {
-        scale: 0, rotate: -25, opacity: 0, duration: 0.9, ease: "back.out(1.8)",
-      }, 1.5);
+      // the photo simply appears in place, quickly
+      tl.from(".hero-photo", { opacity: 0, duration: 0.4, ease: "power1.out" }, "-=1.1");
 
       // Orb drifts towards the pointer
       const orb = root.querySelector(".home-orb");
@@ -121,18 +123,10 @@ function PageHome() {
             <div className="hero-title-wrap">
               <h1 className="hero-title">
                 <span className="title-a">hey,</span>{" "}
-                <span className="title-b">call me <strong>Lu.</strong></span>
+                <span className="title-b">call me</span>{" "}
+                <strong className="title-c">Lu.</strong>
               </h1>
-              <span
-                className="hero-photo"
-                onPointerDown={(e) => {
-                  // touch easter egg: the photo bounces when tapped
-                  if (e.pointerType === "mouse") return;
-                  gsap.timeline()
-                    .to(e.currentTarget, { scale: 1.18, rotate: -14, duration: 0.18, ease: "power2.out" })
-                    .to(e.currentTarget, { scale: 1, rotate: 0, duration: 0.9, ease: "elastic.out(1, 0.35)" });
-                }}
-              >
+              <span className="hero-photo">
                 <img src="/assets/images/luana-avatar.jpg" alt="Luana Bastos" />
               </span>
             </div>
